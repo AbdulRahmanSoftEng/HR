@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using BuisnessLogic;
 using Microsoft.AspNetCore.Http.HttpResults;
 using DataAccess.DTOs.Department;
+using DataAccess.DTOs.Commons;
 namespace HRMSystem.Controllers
 {
     //[Route("api/[controller]")]
@@ -14,11 +15,32 @@ namespace HRMSystem.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<DepartmentDTO>> GetAllDepartment()
+        public ActionResult<PagedResultDTO<DepartmentDTO>> GetAllDepartment([FromQuery] SearchDTO search)
+        {
+            if (search.PageNumber <= 0 || search.PageSize <= 0)
+                return BadRequest("Invalied pageNumber or pagePerNumber");
+            try
+            {
+                PagedResultDTO<DepartmentDTO> departments = Department.GetAllDepartments(search);
+                return Ok(departments);
+            }catch(Exception ex)
+            {
+                return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred."
+                    );
+            }
+        }
+
+        [HttpGet("All/{status}", Name = "GetAllDepartmentByStatus")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<List<SimpleDepartmentDTO>> GetAllDepartmentByStatus(bool status)
         {
             try
             {
-                List<DepartmentDTO> departments = Department.GetAllDepartments();
+                List<SimpleDepartmentDTO> departments = Department.GetAllDepartmentsByStatus(status);
                 return Ok(departments);
             }catch(Exception ex)
             {
@@ -96,6 +118,7 @@ namespace HRMSystem.Controllers
 
                 department.DepartmentName = updateDepartment.DepartmentName;
                 department.Description = updateDepartment.Description;
+                department.IsActive = updateDepartment.IsActive;
 
 
                 if (!department.Save())

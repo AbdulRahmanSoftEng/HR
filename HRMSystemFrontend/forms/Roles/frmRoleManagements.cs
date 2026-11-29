@@ -1,5 +1,4 @@
-﻿using HRMSystemFrontend.DTOs;
-using HRMSystemFrontend.forms.Commons;
+﻿using HRMSystemFrontend.forms.Commons;
 using HRMSystemFrontend.Settings;
 using System;
 using System.Collections.Generic;
@@ -12,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
+using HRMSystemFrontend.DTOs.Role;
 namespace HRMSystemFrontend.forms.Roles
 {
     public partial class frmRoleManagements : Commons.frmHeader

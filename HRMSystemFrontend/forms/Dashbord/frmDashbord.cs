@@ -67,7 +67,7 @@ namespace HRMSystemFrontend.forms.Dashbord
                 string requestUrl = $"{dashboardUrl.Trim('/')}/RecentAttendances";
 
                 var response = await Globle.httpClient.GetAsync(requestUrl);
-                var attendances = await response.Content.ReadFromJsonAsync<List<AttendanceDTO>>();
+                var attendances = await response.Content.ReadFromJsonAsync<List<RecentAttendanceDTO>>();
                 if (attendances != null)
                 {
                     dgvAttendances.DataSource = attendances;

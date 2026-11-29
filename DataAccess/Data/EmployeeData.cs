@@ -2,6 +2,8 @@
 using System.Data;
 using DataAccess.Settings;
 using DataAccess.DTOs.Employee;
+using DataAccess.DTOs.Commons;
+using System.Security.AccessControl;
 
 namespace DataAccess.Data
 {
@@ -11,52 +13,114 @@ namespace DataAccess.Data
         // 1. Get All Employees
         // =========================================
 
-        public static List<EmployeeDTO> GetAllEmployees()
+
+
+
+        public static PagedResultDTO<EmployeeDTO> GetAllEmployees(
+            SearchDTO search)
         {
-            var employeesList = new List<EmployeeDTO>();
+            var result = new PagedResultDTO<EmployeeDTO>
+            {
+                PageNumber = search.PageNumber,
+                PageSize = search.PageSize
+            };
 
             using (SqlConnection connection =
                    new SqlConnection(DbSettings.connection))
             {
                 using (SqlCommand command =
-                       new SqlCommand("SP_GetAllEmployees", connection))
+                       new SqlCommand("sp_GetEmployees", connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
+
+                    // Search Parameters
+                    command.Parameters.Add("@SearchBy", SqlDbType.NVarChar, 50)
+                        .Value = search.SearchBy;
+
+                    command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 100)
+                        .Value = (object?)search.SearchText ?? DBNull.Value;
+
+                    // Pagination Parameters
+                    command.Parameters.Add("@PageNumber", SqlDbType.Int)
+                        .Value = search.PageNumber;
+
+                    command.Parameters.Add("@PageSize", SqlDbType.Int)
+                        .Value = search.PageSize;
 
                     connection.Open();
 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        while (reader.Read())
+                        // =====================================
+                        // 1. Read TotalCount (First Result)
+                        // =====================================
+
+                        if (reader.Read())
                         {
-                            employeesList.Add(new EmployeeDTO
+                            result.TotalCount =
+                                Convert.ToInt32(reader["TotalCount"]);
+                        }
+
+                        // =====================================
+                        // 2. Read Employees (Second Result)
+                        // =====================================
+
+                        if (reader.NextResult())
+                        {
+                            while (reader.Read())
                             {
-                                EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
-                                EmployeeCode = reader.GetString(reader.GetOrdinal("EmployeeCode")),
-                                FullName = reader.GetString(reader.GetOrdinal("FullName")),
+                                result.Data.Add(new EmployeeDTO
+                                {
+                                    EmployeeID =
+                                        reader.GetInt32(
+                                            reader.GetOrdinal("EmployeeID")),
 
-                                Phone = reader.IsDBNull(reader.GetOrdinal("Phone"))
-                                    ? null
-                                    : reader.GetString(reader.GetOrdinal("Phone")),
+                                    EmployeeCode =
+                                        reader.GetString(
+                                            reader.GetOrdinal("EmployeeCode")),
 
-                                DepartmentID = reader.GetInt32(reader.GetOrdinal("DepartmentID")),
-                                DepartmentName = reader.GetString(reader.GetOrdinal("DepartmentName")),
+                                    FullName =
+                                        reader.GetString(
+                                            reader.GetOrdinal("FullName")),
 
-                                JobTitle = reader.IsDBNull(reader.GetOrdinal("JobTitle"))
-                                    ? null
-                                    : reader.GetString(reader.GetOrdinal("JobTitle")),
+                                    Phone =
+                                        reader.IsDBNull(
+                                            reader.GetOrdinal("Phone"))
+                                        ? null
+                                        : reader.GetString(
+                                            reader.GetOrdinal("Phone")),
 
-                                IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
-                                CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt"))
-                            });
+                                    DepartmentID =
+                                        reader.GetInt32(
+                                            reader.GetOrdinal("DepartmentID")),
+
+                                    DepartmentName =
+                                        reader.GetString(
+                                            reader.GetOrdinal("DepartmentName")),
+
+                                    JobTitle =
+                                        reader.IsDBNull(
+                                            reader.GetOrdinal("JobTitle"))
+                                        ? null
+                                        : reader.GetString(
+                                            reader.GetOrdinal("JobTitle")),
+
+                                    IsActive =
+                                        reader.GetBoolean(
+                                            reader.GetOrdinal("IsActive")),
+
+                                    CreatedAt =
+                                        reader.GetDateTime(
+                                            reader.GetOrdinal("CreatedAt"))
+                                });
+                            }
                         }
                     }
                 }
             }
 
-            return employeesList;
+            return result;
         }
-
 
         // =========================================
         // 2. Get Employee By ID
@@ -228,5 +292,32 @@ namespace DataAccess.Data
                 }
             }
         }
+
+        // =========================================
+        // 3. Delete Employee By Employee ID
+        // =========================================
+
+        public static bool DeleteEmployee(int employeeID)
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(DbSettings.connection))
+            {
+                using (SqlCommand command =
+                       new SqlCommand("SP_DeleteEmployeeByID", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    command.Parameters.Add("@EmployeeID", SqlDbType.Int)
+                        .Value = employeeID;
+
+                    connection.Open();
+
+                    int rowsAffected = Convert.ToInt32(command.ExecuteScalar());
+
+                    return rowsAffected == 1;
+                }
+            }
+        }  
+        
     }
 }

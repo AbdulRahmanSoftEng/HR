@@ -11,9 +11,9 @@ using System.Windows.Forms;
 using System.Configuration;
 using HRMSystemFrontend.Settings;
 using System.Net.Http.Json;
-using HRMSystemFrontend.DTOs;
 using HRMSystemFrontend.forms.Commons;
 using HRMSystemFrontend.Shared;
+using HRMSystemFrontend.DTOs.User;
 namespace HRMSystemFrontend.forms
 {
     public partial class Login : Form

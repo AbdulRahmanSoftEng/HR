@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HRMSystemFrontend.DTOs
+namespace HRMSystemFrontend.DTOs.Department
 {
     public class DepartmentDTO
     {
@@ -15,7 +15,7 @@ namespace HRMSystemFrontend.DTOs
 
         public string? Description { get; set; }
 
-        public bool? IsActive { get; set; }
+        public bool IsActive { get; set; }
 
         public DateTime? CreatedAt { get; set; }
     }

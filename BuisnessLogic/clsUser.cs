@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using BuisnessLogic.Utilities;
 using DataAccess.Data;
+using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.User;
 
 namespace BuisnessLogic
@@ -188,9 +189,9 @@ namespace BuisnessLogic
             );
         }
 
-        public static List<FullUserDTO> GetAllUsers()
+        public static PagedResultDTO<FullUserDTO> GetAllUsers(SearchDTO search)
         {
-            return UserData.GetAllUsers();
+            return UserData.GetAllUsers(search);
         }
 
         public static clsUser? FindById(int userID)

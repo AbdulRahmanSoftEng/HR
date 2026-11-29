@@ -1,5 +1,4 @@
-﻿using HRMSystemFrontend.DTOs;
-using HRMSystemFrontend.forms.Commons;
+﻿using HRMSystemFrontend.forms.Commons;
 using HRMSystemFrontend.Settings;
 using System;
 using System.Collections.Generic;
@@ -12,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
 using System.Net.Http.Json;
+using HRMSystemFrontend.DTOs.Permission;
 namespace HRMSystemFrontend.forms.Permissions
 {
     public partial class frmPermissionManangements : Commons.frmHeader

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HRMSystemFrontend.DTOs.User;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +10,6 @@ namespace HRMSystemFrontend.Shared
     public class clsCurrentLogin
     {
 
-        public static DTOs.FullUserDTO? currentUser;
+        public static FullUserDTO? currentUser;
     }
 }

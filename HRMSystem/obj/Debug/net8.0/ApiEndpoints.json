@@ -6,10 +6,31 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "SearchBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SearchText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Attendance.AttendanceDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "DataAccess.DTOs.Commons.PagedResultDTO\u00601[[DataAccess.DTOs.Attendance.AttendanceDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -164,7 +185,7 @@
   },
   {
     "ContainingType": "HRMSystem.Controllers.AttendanceController",
-    "Method": "GetEmployeesForAttendance",
+    "Method": "GetAllActiveEmployeesDropdown",
     "RelativePath": "api/Attendances/EmpForAtt",
     "HttpMethod": "GET",
     "IsController": true,
@@ -172,7 +193,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Attendance.EmployeeForAttendanceDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Employee.ActiveEmployeesDropdownDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -186,25 +207,20 @@
         "StatusCode": 500
       }
     ],
-    "EndpointName": "GetEmployeesForAttendance"
+    "EndpointName": "GetAllActiveEmployeesDropdown"
   },
   {
     "ContainingType": "HRMSystem.Controllers.AttendanceController",
-    "Method": "GetTodayAttendanceRecords",
-    "RelativePath": "api/Attendances/Pagination",
+    "Method": "GetTodayAttendanceIDByEmpID",
+    "RelativePath": "api/Attendances/EmployeeID/{employeeId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "PageNumber",
+        "Name": "employeeId",
         "Type": "System.Int32",
-        "IsRequired": false
-      },
-      {
-        "Name": "PagePerNumber",
-        "Type": "System.Int32",
-        "IsRequired": false
+        "IsRequired": true
       }
     ],
     "ReturnTypes": [
@@ -223,7 +239,7 @@
         "StatusCode": 500
       }
     ],
-    "EndpointName": "GetTodayAttendanceRecords"
+    "EndpointName": "GetTodayAttendanceIDByEmpID"
   },
   {
     "ContainingType": "HRMSystem.Controllers.AttendanceController",
@@ -300,6 +316,62 @@
       }
     ],
     "EndpointName": "GetTodayAttendanceStatistics"
+  },
+  {
+    "ContainingType": "HRMSystem.Controllers.AttendanceController",
+    "Method": "GetTodayAttendanceRecords",
+    "RelativePath": "api/Attendances/Today",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "SearchBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SearchText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Attendance.TodayAttendanceRecords, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 500
+      }
+    ],
+    "EndpointName": "GetTodayAttendanceRecords"
   },
   {
     "ContainingType": "HRMSystem.Controllers.DashboardController",
@@ -401,10 +473,31 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "SearchBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SearchText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Department.DepartmentDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "DataAccess.DTOs.Commons.PagedResultDTO\u00601[[DataAccess.DTOs.Department.DepartmentDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -428,6 +521,47 @@
       }
     ],
     "EndpointName": "GetAllDepartment"
+  },
+  {
+    "ContainingType": "HRMSystem.Controllers.DepartmentsController",
+    "Method": "GetAllDepartmentByStatus",
+    "RelativePath": "api/Departements/All/{status}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "status",
+        "Type": "System.Boolean",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Department.SimpleDepartmentDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 500
+      }
+    ],
+    "EndpointName": "GetAllDepartmentByStatus"
   },
   {
     "ContainingType": "HRMSystem.Controllers.DepartmentsController",
@@ -631,6 +765,32 @@
   },
   {
     "ContainingType": "HRMSystem.Controllers.EmployeesController",
+    "Method": "GetActiveEmployees",
+    "RelativePath": "api/Employees/Active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.Employee.ActiveEmployeesDropdownDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 500
+      }
+    ],
+    "EndpointName": "GetActiveEmployees"
+  },
+  {
+    "ContainingType": "HRMSystem.Controllers.EmployeesController",
     "Method": "AddNewEmployee",
     "RelativePath": "api/Employees/AddNew",
     "HttpMethod": "POST",
@@ -669,32 +829,6 @@
       }
     ],
     "EndpointName": "AddNewEmployee"
-  },
-  {
-    "ContainingType": "HRMSystem.Controllers.EmployeesController",
-    "Method": "GetAllEmployees",
-    "RelativePath": "api/Employees/All",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[DataAccess.DTOs.Employee.EmployeeDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      },
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 500
-      }
-    ],
-    "EndpointName": "GetAllEmployees"
   },
   {
     "ContainingType": "HRMSystem.Controllers.EmployeesController",
@@ -745,6 +879,90 @@
       }
     ],
     "EndpointName": "FindEmployeeById"
+  },
+  {
+    "ContainingType": "HRMSystem.Controllers.EmployeesController",
+    "Method": "DeleteEmployee",
+    "RelativePath": "api/Employees/Delete/{employeeId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "employeeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 500
+      }
+    ],
+    "EndpointName": "DeleteEmployee"
+  },
+  {
+    "ContainingType": "HRMSystem.Controllers.EmployeesController",
+    "Method": "GetAllEmployees",
+    "RelativePath": "api/Employees/Search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "SearchBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SearchText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[DataAccess.DTOs.Commons.PagedResultDTO\u00601[[DataAccess.DTOs.Employee.EmployeeDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 500
+      }
+    ],
+    "EndpointName": "GetAllEmployees"
   },
   {
     "ContainingType": "HRMSystem.Controllers.EmployeesController",
@@ -1373,10 +1591,31 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "SearchBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SearchText",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DataAccess.DTOs.User.FullUserDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "DataAccess.DTOs.Commons.PagedResultDTO\u00601[[DataAccess.DTOs.User.FullUserDTO, DataAccess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

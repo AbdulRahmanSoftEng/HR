@@ -9,25 +9,9 @@ namespace HRMSystemFrontend.DTOs.Dashbord
     public class RecentAttendanceDTO
     {
 
-        public RecentAttendanceDTO(
-        int attendanceID,
-        string fullName,
-        string departmentName,
-        TimeSpan checkIn,
-        TimeSpan? checkOut)
-        {
-            this.AttendanceID = attendanceID;
-            this.FullName = fullName;
-            this.DepartmentName = departmentName;
-            this.CheckIn = checkIn;
-            this.CheckOut = checkOut;
-        }
-
         public int AttendanceID { get; set; }
 
         public string FullName { get; set; }
-
-        public DateTime AttendanceDate { get; set; }
 
         public string DepartmentName { get; set; }
 

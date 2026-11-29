@@ -1,5 +1,6 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Attendance;
+using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Dashbord;
 using DataAccess.DTOs.Employee;
 using Microsoft.AspNetCore.Http;
@@ -17,11 +18,14 @@ namespace HRMSystem.Controllers
         [HttpGet("All", Name = "GetAllAttendance")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<AttendanceDTO>> GetAllAttendance()
+        public ActionResult<PagedResultDTO<AttendanceDTO>> GetAllAttendance([FromQuery] SearchDTO search)
         {
+            if (search.PageNumber <= 0 || search.PageSize <= 0)
+                return BadRequest("Invalied pageNumber or pagePerNumber");
+
             try
             {
-                List<AttendanceDTO> attendances = Attendance.GetAllAttendance();
+                PagedResultDTO<AttendanceDTO> attendances = Attendance.GetAllAttendance(search);
                 return Ok(attendances);
             }
             catch (Exception ex)
@@ -34,14 +38,14 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/Employees
-        [HttpGet("EmpForAtt", Name = "GetEmployeesForAttendance")]
+        [HttpGet("EmpForAtt", Name = "GetAllActiveEmployeesDropdown")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<EmployeeForAttendanceDTO>> GetEmployeesForAttendance()
+        public ActionResult<List<ActiveEmployeesDropdownDTO>> GetAllActiveEmployeesDropdown()
         {
             try
             {
-                List<EmployeeForAttendanceDTO> employeeForAttendances = Attendance.GetEmployeesForAttendance();
+                List<ActiveEmployeesDropdownDTO> employeeForAttendances = Attendance.GetAllActiveEmployeesDropdown();
                 return Ok(employeeForAttendances);
             }
             catch (Exception ex)
@@ -176,18 +180,18 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/Pagination
-        [HttpGet("Pagination", Name = "GetTodayAttendanceRecords")]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [HttpGet("Today", Name = "GetTodayAttendanceRecords")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<TodayAttendanceRecords>> GetTodayAttendanceRecords([FromQuery] TodayAttendanceRecordPagination pagination)
+        public ActionResult<List<TodayAttendanceRecords>> GetTodayAttendanceRecords([FromQuery] SearchDTO search)
         {
-            if (pagination.PageNumber <= 0 || pagination.PagePerNumber <= 0)
+            if (search.PageNumber <= 0 || search.PageSize <= 0)
                 return BadRequest("Invalied pageNumber or pagePerNumber");
 
             try
             {
-                List<TodayAttendanceRecords> attendanceRecords = Attendance.GetTodayAttendanceRecords(pagination);
+                PagedResultDTO<TodayAttendanceRecords> attendanceRecords = Attendance.GetTodayAttendanceRecords(search);
 
                 return Ok(attendanceRecords);
             }
@@ -225,6 +229,33 @@ namespace HRMSystem.Controllers
             }
         }
 
+
+
+        // GET: api/Attendance/get Attendance id by employee id
+        // while return -1 where dose not hase any employee check in attendance for today
+        [HttpGet("EmployeeID/{employeeId}", Name = "GetTodayAttendanceIDByEmpID")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<int> GetTodayAttendanceIDByEmpID(int employeeId)
+        {
+            if (employeeId <= 0)
+                return BadRequest("Invalied employeeId");
+
+            try
+            {
+                int AttendanceId = Attendance.GetTodayAttendanceIDByEmpID(employeeId);
+
+                return Ok(AttendanceId);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred. " + ex.Message
+                    );
+            }
+        }
 
     }
 }

@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 using DataAccess.Data;
 using DataAccess.DTOs.Attendance;
+using DataAccess.DTOs.Commons;
+using DataAccess.DTOs.Employee;
 
 namespace BuisnessLogic
 {
@@ -47,9 +49,9 @@ namespace BuisnessLogic
             Notes = ADTO.Notes;
         }
 
-        public static List<AttendanceDTO> GetAllAttendance()
+        public static PagedResultDTO<AttendanceDTO> GetAllAttendance(SearchDTO search)
         {
-            return AttendanceData.GetAllAttendance();
+            return AttendanceData.GetAllAttendance(search);
         }
 
         public static Attendance? Find(int attendanceID)
@@ -68,14 +70,19 @@ namespace BuisnessLogic
             return AttendanceData.GetTodayAttendanceStatistics();
         }
 
-        public static List<EmployeeForAttendanceDTO> GetEmployeesForAttendance()
+        public static List<ActiveEmployeesDropdownDTO> GetAllActiveEmployeesDropdown()
         {
-            return AttendanceData.GetEmployeesForAttendance();
+            return AttendanceData.GetAllActiveEmployeesDropdown();
         }
 
-        public static List<TodayAttendanceRecords> GetTodayAttendanceRecords(TodayAttendanceRecordPagination pagination)
+        public static PagedResultDTO<TodayAttendanceRecords> GetTodayAttendanceRecords(SearchDTO search)
         {
-            return AttendanceData.GetTodayAttendanceRecords(pagination);
+            return AttendanceData.GetTodayAttendanceRecords(search);
+        }
+
+        public static int GetTodayAttendanceIDByEmpID(int EmployeeID)
+        {
+            return AttendanceData.GetTodayAttendanceIDByEmpID(EmployeeID);
         }
 
         public static List<AttendanceDTO> GetByEmployee(int employeeID)

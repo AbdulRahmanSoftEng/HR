@@ -2,6 +2,7 @@
 using System.Data;
 using DataAccess.Settings;
 using DataAccess.DTOs.User;
+using DataAccess.DTOs.Commons;
 
 namespace DataAccess.Data
 {
@@ -11,9 +12,13 @@ namespace DataAccess.Data
         // 1. Get All Users
         // =========================================
 
-        public static List<FullUserDTO> GetAllUsers()
+        public static PagedResultDTO<FullUserDTO> GetAllUsers(SearchDTO search)
         {
-            var usersList = new List<FullUserDTO>();
+            var usersList = new PagedResultDTO<FullUserDTO>()
+            {
+                PageNumber = search.PageNumber,
+                PageSize = search.PageSize
+            };
 
             using (SqlConnection connection =
                    new SqlConnection(DbSettings.connection))
@@ -23,26 +28,57 @@ namespace DataAccess.Data
                 {
                     command.CommandType = CommandType.StoredProcedure;
 
+                    // Search Parameters
+                    command.Parameters.Add("@SearchBy", SqlDbType.NVarChar, 50)
+                        .Value = search.SearchBy;
+
+                    command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 100)
+                        .Value = (object?)search.SearchText ?? DBNull.Value;
+
+                    // Pagination Parameters
+                    command.Parameters.Add("@PageNumber", SqlDbType.Int)
+                        .Value = search.PageNumber;
+
+                    command.Parameters.Add("@PageSize", SqlDbType.Int)
+                        .Value = search.PageSize;
+
                     connection.Open();
 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        while (reader.Read())
+                        // =====================================
+                        // 1. Read TotalCount (First Result)
+                        // =====================================
+
+                        if (reader.Read())
                         {
-                            usersList.Add(new FullUserDTO
+                            usersList.TotalCount =
+                                Convert.ToInt32(reader["TotalCount"]);
+                        }
+
+                        // =====================================
+                        // 2. Read Employees (Second Result)
+                        // =====================================
+
+                        if (reader.NextResult())
+                        {
+                            while (reader.Read())
                             {
-                                UserID = reader.GetInt32(reader.GetOrdinal("UserID")),
-                                EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
-                                EmployeeCode = reader.GetString(reader.GetOrdinal("EmployeeCode")),
-                                FullName = reader.GetString(reader.GetOrdinal("FullName")),
-                                EmployeeIsActive = reader.GetBoolean(reader.GetOrdinal("EmployeeIsActive")),
-                                Username = reader.GetString(reader.GetOrdinal("Username")),
-                                RoleID = reader.GetInt32(reader.GetOrdinal("RoleID")),
-                                RoleName = reader.GetString(reader.GetOrdinal("RoleName")),
-                                IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
-                                CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt"))
-                                
-                            });
+                                usersList.Data.Add(new FullUserDTO
+                                {
+                                    UserID = reader.GetInt32(reader.GetOrdinal("UserID")),
+                                    EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
+                                    EmployeeCode = reader.GetString(reader.GetOrdinal("EmployeeCode")),
+                                    FullName = reader.GetString(reader.GetOrdinal("FullName")),
+                                    EmployeeIsActive = reader.GetBoolean(reader.GetOrdinal("EmployeeIsActive")),
+                                    Username = reader.GetString(reader.GetOrdinal("Username")),
+                                    RoleID = reader.GetInt32(reader.GetOrdinal("RoleID")),
+                                    RoleName = reader.GetString(reader.GetOrdinal("RoleName")),
+                                    IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                                    CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt"))
+
+                                });
+                            }
                         }
                     }
                 }

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using DataAccess.Data;
+using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Employee;
 
 namespace BuisnessLogic
@@ -70,11 +71,15 @@ namespace BuisnessLogic
             return EmployeeData.UpdateEmployee(EDTO);
         }
 
-        public static List<EmployeeDTO> GetAllEmployees()
+        public static PagedResultDTO<EmployeeDTO> GetAllEmployees(SearchDTO search)
         {
-            return EmployeeData.GetAllEmployees();
+            return EmployeeData.GetAllEmployees(search);
         }
 
+        public static bool DeleteEmployee(int employeeID)
+        {
+            return EmployeeData.DeleteEmployee(employeeID);
+        }
         public static Employee? Find(int employeeID)
         {
             EmployeeDTO? EDTO = EmployeeData.GetEmployeeById(employeeID);

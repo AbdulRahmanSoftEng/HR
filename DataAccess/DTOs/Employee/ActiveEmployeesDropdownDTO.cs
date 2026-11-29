@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccess.DTOs.Attendance
+namespace DataAccess.DTOs.Employee
 {
-    public class EmployeeForAttendanceDTO
+    public class ActiveEmployeesDropdownDTO
     {
         public int EmployeeID { get; set; }
         public string Name { get; set; }

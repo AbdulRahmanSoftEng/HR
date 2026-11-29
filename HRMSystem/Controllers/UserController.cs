@@ -1,5 +1,6 @@
 ﻿using BuisnessLogic;
 using BuisnessLogic.Utilities;
+using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.User;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -13,13 +14,15 @@ namespace HRMSystem.Controllers
         [HttpGet("All", Name = "GetAllUser")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<FullUserDTO>> GetAllUser()
+        public ActionResult<PagedResultDTO<FullUserDTO>> GetAllUser([FromQuery] SearchDTO search)
         {
-            
+
+            if (search.PageNumber <= 0 || search.PageSize <= 0)
+                return BadRequest("Invalied pageNumber or pagePerNumber");
             try
             {
 
-                List<FullUserDTO> users = BuisnessLogic.clsUser.GetAllUsers();
+                PagedResultDTO<FullUserDTO> users = clsUser.GetAllUsers(search);
                 return Ok(users);
             }
             catch (Exception ex)

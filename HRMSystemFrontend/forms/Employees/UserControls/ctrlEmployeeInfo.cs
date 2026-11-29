@@ -10,8 +10,8 @@ using System.Windows.Forms;
 using System.Configuration;
 using HRMSystemFrontend.Settings;
 using System.Net.Http.Json;
-using HRMSystemFrontend.DTOs;
 using HRMSystemFrontend.forms.Commons;
+using HRMSystemFrontend.DTOs.Employee;
 
 namespace HRMSystemFrontend.UserControle
 {

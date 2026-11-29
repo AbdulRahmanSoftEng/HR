@@ -1,5 +1,4 @@
-﻿using HRMSystemFrontend.DTOs;
-using HRMSystemFrontend.Settings;
+﻿using HRMSystemFrontend.Settings;
 using HRMSystemFrontend.Shared;
 using System;
 using System.Collections.Generic;
@@ -13,6 +12,8 @@ using System.Windows.Forms;
 using System.Configuration;
 using System.Net.Http.Json;
 using HRMSystemFrontend.forms.Commons;
+using HRMSystemFrontend.DTOs.Department;
+using HRMSystemFrontend.DTOs.Employee;
 
 namespace HRMSystemFrontend.forms.Departments
 {
@@ -48,6 +49,20 @@ namespace HRMSystemFrontend.forms.Departments
                     IsActive = GetStatus()
                 };
             }
+
+            set
+            {
+                txtDepartmentName.Text = value.DepartmentName;
+                txtDesc.Text = value.Description;
+                if (value.IsActive)
+                {
+                    rbActive.Checked = true;
+                }
+                else
+                {
+                    rbUnActive.Checked = true;
+                }
+            }
         }
 
         private bool GetStatus()
@@ -71,6 +86,44 @@ namespace HRMSystemFrontend.forms.Departments
 
                 if(isSaved)
                     Dep_Saved?.Invoke(Dep, EventArgs.Empty);
+            }
+            else
+            {
+                // mode is Edit
+                bool isUpdated = await UpdateDep(DepID, Dep);
+
+                if(isUpdated)
+                    Dep_Saved?.Invoke(Dep, EventArgs.Empty);
+            }
+        }
+
+        private async Task<bool> UpdateDep(int depId, DepartmentDTO departmentDTO)
+        {
+            try
+            {
+                string departmentUrl = ConfigurationManager.AppSettings["DepartmentsUrl"];
+                string requestUrl = $"{departmentUrl.Trim('/')}/Update?departmentId={depId}";
+                var response = await Globle.httpClient.PutAsJsonAsync(requestUrl, Dep);
+                if (response.IsSuccessStatusCode)
+                {
+                    var departmentUpdated = response.Content.ReadFromJsonAsync<EmployeeDTO>();
+                    if (departmentUpdated != null)
+                    {
+                        Msg.Show("Updated department successfully!");
+                        return true;
+                    }
+                }
+
+
+                Msg.Show("Exception " + response.Content, enTypeIcon.Error);
+
+                return false;
+
+            }
+            catch (Exception ex)
+            {
+                Msg.Show("Exception " + ex.Message, enTypeIcon.Error);
+                return false;
             }
         }
 
@@ -113,8 +166,38 @@ namespace HRMSystemFrontend.forms.Departments
 
         private async void frmAddEditDep_Load(object sender, EventArgs e)
         {
+            await LoadDepartmentDetails();
+        }
 
-         }
+        private async Task LoadDepartmentDetails()
+        {
+            if (DepID != -1)
+            {
+                lblTitle.Text = "Edit Department";
+                try
+                {
+                    string departmentUrl = ConfigurationManager.AppSettings["DepartmentsUrl"];
+                    string requestUrl = $"{departmentUrl.Trim('/')}/ById/{DepID}";
+                    var response = await Globle.httpClient.GetAsync(requestUrl);
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var department = await response.Content.ReadFromJsonAsync<DepartmentDTO>();
+                        if (department != null)
+                        {
+                            this.Dep = department;
+                        }
+                    }
+                    else
+                    {
+                        Msg.Show("Failed to retrieve department details.", enTypeIcon.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Msg.Show($"An error occurred: {ex.Message}", enTypeIcon.Error);
+                }
+            }
+        }
 
 
     }

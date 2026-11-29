@@ -3,6 +3,8 @@ using System.Data;
 using DataAccess.Settings;
 using DataAccess.DTOs.Attendance;
 using DataAccess.DTOs.Dashbord;
+using DataAccess.DTOs.Commons;
+using DataAccess.DTOs.Employee;
 
 namespace DataAccess.Data
 {
@@ -12,9 +14,13 @@ namespace DataAccess.Data
         // 1. Get All Attendance
         // =========================================
 
-        public static List<AttendanceDTO> GetAllAttendance()
+        public static PagedResultDTO<AttendanceDTO> GetAllAttendance(SearchDTO search)
         {
-            var attendanceList = new List<AttendanceDTO>();
+            var attendanceList = new PagedResultDTO<AttendanceDTO>()
+            {
+                PageNumber = search.PageNumber,
+                PageSize = search.PageSize
+            };
 
             using (SqlConnection connection =
                    new SqlConnection(DbSettings.connection))
@@ -24,28 +30,48 @@ namespace DataAccess.Data
                 {
                     command.CommandType = CommandType.StoredProcedure;
 
+                    command.Parameters.Add("@SearchBy", SqlDbType.NVarChar)
+                        .Value = search.SearchBy;
+
+                    command.Parameters.Add("@SearchText", SqlDbType.NVarChar)
+                        .Value = search.SearchText;
+
+                    command.Parameters.Add("@PageNumber", SqlDbType.Int)
+                        .Value = search.PageNumber;
+
+                    command.Parameters.Add("@PageSize", SqlDbType.Int)
+                        .Value = search.PageSize;
+
                     connection.Open();
 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        while (reader.Read())
+
+                        if(reader.Read())
                         {
-                            attendanceList.Add(new AttendanceDTO
+                            attendanceList.TotalCount =
+                                Convert.ToInt32(reader["TotalCount"]);
+                        }
+
+                        if(reader.NextResult())
+                        {
+                            while (reader.Read())
                             {
-                                AttendanceID = reader.GetInt32(reader.GetOrdinal("AttendanceID")),
-                                EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
-                                FullName = reader.GetString(reader.GetOrdinal("FullName")),
-                                AttendanceDate = reader.GetDateTime(reader.GetOrdinal("AttendanceDate")),
-                                CheckIn = reader.GetTimeSpan(reader.GetOrdinal("CheckIn")),
-
-                                CheckOut = reader.IsDBNull(reader.GetOrdinal("CheckOut"))
-                                    ? null
-                                    : reader.GetTimeSpan(reader.GetOrdinal("CheckOut")),
-
-                                Notes = reader.IsDBNull(reader.GetOrdinal("Notes"))
-                                    ? null
-                                    : reader.GetString(reader.GetOrdinal("Notes"))
-                            });
+                                attendanceList.Data.Add(new AttendanceDTO
+                                {
+                                    AttendanceID = reader.GetInt32(reader.GetOrdinal("AttendanceID")),
+                                    EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
+                                    FullName = reader.GetString(reader.GetOrdinal("FullName")),
+                                    AttendanceDate = reader.GetDateTime(reader.GetOrdinal("AttendanceDate")),
+                                    CheckIn = reader.GetTimeSpan(reader.GetOrdinal("CheckIn")),
+                                    CheckOut = reader.IsDBNull(reader.GetOrdinal("CheckOut"))
+                                        ? null
+                                        : reader.GetTimeSpan(reader.GetOrdinal("CheckOut")),
+                                    Notes = reader.IsDBNull(reader.GetOrdinal("Notes"))
+                                        ? null
+                                        : reader.GetString(reader.GetOrdinal("Notes"))
+                                });
+                            }
                         }
                     }
                 }
@@ -59,9 +85,13 @@ namespace DataAccess.Data
         // 1. Get All Attendance tody
         // =========================================
 
-        public static List<TodayAttendanceRecords> GetTodayAttendanceRecords(TodayAttendanceRecordPagination pagination)
+        public static PagedResultDTO<TodayAttendanceRecords> GetTodayAttendanceRecords(SearchDTO search)
         {
-            var todayAttendanceRecords = new List<TodayAttendanceRecords>();
+            var result = new PagedResultDTO<TodayAttendanceRecords>()
+            {
+                PageNumber = search.PageNumber,
+                PageSize = search.PageSize,
+            };
 
             using (SqlConnection connection =
                    new SqlConnection(DbSettings.connection))
@@ -71,44 +101,71 @@ namespace DataAccess.Data
                 {
                     command.CommandType = CommandType.StoredProcedure;
 
+                    command.Parameters.Add("@SearchBy", SqlDbType.NVarChar)
+                        .Value = search.SearchBy;
+
+                    command.Parameters.Add("@SearchText", SqlDbType.NVarChar)
+                        .Value = search.SearchText;
+
                     command.Parameters.Add("@PageNumber", SqlDbType.Int)
-                        .Value = pagination.PageNumber;
+                        .Value = search.PageNumber;
 
                     command.Parameters.Add("@PagePerNumber", SqlDbType.Int)
-                        .Value = pagination.PagePerNumber;
+                        .Value = search.PageSize;
                         
+
                     connection.Open();
 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        while (reader.Read())
+                        // =====================================
+                        // 1. Read TotalCount (First Result)
+                        // =====================================
+
+                        if (reader.Read())
                         {
-                            todayAttendanceRecords.Add(new TodayAttendanceRecords
-                            {
-                                AttendanceID = reader.IsDBNull(reader.GetOrdinal("AttendanceID"))
-                                    ? null
-                                    : reader.GetInt32(reader.GetOrdinal("AttendanceID")),
-
-                                EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
-                                FullName = reader.GetString(reader.GetOrdinal("FullName")),
-                                DepartmentName = reader.GetString(reader.GetOrdinal("DepartmentName")),
-
-                                CheckIn = reader.IsDBNull(reader.GetOrdinal("CheckIn"))
-                                    ? null
-                                    : reader.GetTimeSpan(reader.GetOrdinal("CheckIn")),
-
-                                CheckOut = reader.IsDBNull(reader.GetOrdinal("CheckOut"))
-                                    ? null
-                                    : reader.GetTimeSpan(reader.GetOrdinal("CheckOut")),
-
-                                Status = reader.GetString(reader.GetOrdinal("Status"))
-                            });
+                            result.TotalCount =
+                                Convert.ToInt32(reader["TotalCount"]);
                         }
+
+                        // =====================================
+                        // 2. Read Attendance (Second Result)
+                        // =====================================
+
+                        if (reader.NextResult())
+                        {
+
+                            while (reader.Read())
+                            {
+                                result.Data.Add(new TodayAttendanceRecords
+                                {
+                                    AttendanceID = reader.IsDBNull(reader.GetOrdinal("AttendanceID"))
+                                        ? null
+                                        : reader.GetInt32(reader.GetOrdinal("AttendanceID")),
+
+                                    EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
+                                    FullName = reader.GetString(reader.GetOrdinal("FullName")),
+                                    DepartmentName = reader.GetString(reader.GetOrdinal("DepartmentName")),
+
+                                    CheckIn = reader.IsDBNull(reader.GetOrdinal("CheckIn"))
+                                        ? null
+                                        : reader.GetTimeSpan(reader.GetOrdinal("CheckIn")),
+
+                                    CheckOut = reader.IsDBNull(reader.GetOrdinal("CheckOut"))
+                                        ? null
+                                        : reader.GetTimeSpan(reader.GetOrdinal("CheckOut")),
+
+                                    Status = reader.GetString(reader.GetOrdinal("Status"))
+                                });
+
+                            }
+                        }
+
                     }
                 }
             }
 
-            return todayAttendanceRecords;
+            return result;
         }
 
 
@@ -116,15 +173,15 @@ namespace DataAccess.Data
         // 1. Get All Employees FOr Attendance
         // =========================================
 
-        public static List<EmployeeForAttendanceDTO> GetEmployeesForAttendance()
+        public static List<ActiveEmployeesDropdownDTO> GetAllActiveEmployeesDropdown()
         {
-            var employeeForAttendances = new List<EmployeeForAttendanceDTO>();
+            var employeeForAttendances = new List<ActiveEmployeesDropdownDTO>();
 
             using (SqlConnection connection =
                    new SqlConnection(DbSettings.connection))
             {
                 using (SqlCommand command =
-                       new SqlCommand("SP_GetEmployeesForAttendance", connection))
+                       new SqlCommand("SP_GetActiveEmployeesDropdown", connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
 
@@ -134,7 +191,7 @@ namespace DataAccess.Data
                     {
                         while (reader.Read())
                         {
-                            employeeForAttendances.Add(new EmployeeForAttendanceDTO
+                            employeeForAttendances.Add(new ActiveEmployeesDropdownDTO
                             {
                                 EmployeeID = reader.GetInt32(reader.GetOrdinal("EmployeeID")),
                                 Name = reader.GetString(reader.GetOrdinal("Name"))
@@ -348,5 +405,42 @@ namespace DataAccess.Data
                 AbsentToday = 0
             };
         }
+
+        // =========================================
+        // 1. Get All Attendance
+        // =========================================
+
+        public static int GetTodayAttendanceIDByEmpID(int employeeId)
+        {
+            int attendanceId = -1;
+
+            using (SqlConnection connection =
+                   new SqlConnection(DbSettings.connection))
+            {
+                using (SqlCommand command =
+                       new SqlCommand("SP_GetTodayAttendanceIDByEmployeeId", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.Add("@EmployeeID", SqlDbType.Int)
+                        .Value = employeeId;
+
+                    connection.Open();
+
+                    Object response = command.ExecuteScalar();
+
+                    if (response != null && response != DBNull.Value)
+                    {
+                        attendanceId = Convert.ToInt32(response);
+                    }
+                    else employeeId = -1;
+
+
+                }
+            }
+
+            return attendanceId;
+        }
     }
+
+
 }

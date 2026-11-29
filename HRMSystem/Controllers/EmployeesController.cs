@@ -1,8 +1,9 @@
 ﻿
+using BuisnessLogic;
+using DataAccess.DTOs.Commons;
+using DataAccess.DTOs.Employee;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BuisnessLogic;
-using DataAccess.DTOs.Employee;
 
 namespace HRMSystem.Controllers
 {
@@ -12,14 +13,16 @@ namespace HRMSystem.Controllers
     {
        
         // GET: api/Employees/All
-        [HttpGet("All", Name = "GetAllEmployees")]
+        [HttpGet("Search", Name = "GetAllEmployees")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<IEnumerable<EmployeeDTO>> GetAllEmployees()
+        public ActionResult<IEnumerable<PagedResultDTO<EmployeeDTO>>> GetAllEmployees([FromQuery]SearchDTO search)
         {
+            if (search.PageNumber <= 0 || search.PageSize <= 0)
+                return BadRequest("Invalied pageNumber or pagePerNumber");
             try
             {
-                List<EmployeeDTO> employees = Employee.GetAllEmployees();
+                PagedResultDTO<EmployeeDTO> employees = Employee.GetAllEmployees(search);
 
                 return Ok(employees);
             }
@@ -223,6 +226,61 @@ namespace HRMSystem.Controllers
                     StatusCodes.Status500InternalServerError,
                     "An unexpected error occurred."
                 );
+            }
+        }
+
+        [HttpDelete("Delete/{employeeId}", Name = "DeleteEmployee")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult DeleteEmployee(int employeeId)
+        {
+            if (employeeId <= 0)
+            {
+                return BadRequest("Invalid employee ID.");
+            }
+
+            try
+            {
+                bool isDeleted = Employee.DeleteEmployee(employeeId);
+
+                if (!isDeleted)
+                {
+                    return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "Failed to delete employee."
+                    );
+                }
+
+                return Ok("Employee deleted successfully.");
+            }
+            catch (Exception)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    "An unexpected error occurred."
+                );
+            }
+        }
+
+
+        // GET: api/Attendance/Employees
+        [HttpGet("Active", Name = "GetActiveEmployees")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<List<ActiveEmployeesDropdownDTO>> GetActiveEmployees()
+        {
+            try
+            {
+                List<ActiveEmployeesDropdownDTO> employeeForAttendances = Attendance.GetAllActiveEmployeesDropdown();
+                return Ok(employeeForAttendances);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred."
+                    );
             }
         }
     }

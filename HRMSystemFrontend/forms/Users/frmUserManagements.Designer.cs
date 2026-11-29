@@ -38,9 +38,15 @@
             sennEMAILToolStripMenuItem = new ToolStripMenuItem();
             addUserToolStripMenuItem = new ToolStripMenuItem();
             lblCount = new Label();
-            textBox1 = new TextBox();
             btnAddNew = new Button();
-            comboBox1 = new ComboBox();
+            cbFilter = new ComboBox();
+            txtSearch = new TextBox();
+            btnNext = new Button();
+            btnPrevious = new Button();
+            cbSizePages = new ComboBox();
+            cbPages = new ComboBox();
+            lblTotalPages = new Label();
+            lblPageNumber = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
             contextMenuStrip1.SuspendLayout();
             SuspendLayout();
@@ -91,19 +97,19 @@
             // 
             sendSMSToolStripMenuItem.Name = "sendSMSToolStripMenuItem";
             sendSMSToolStripMenuItem.Size = new Size(210, 24);
-            sendSMSToolStripMenuItem.Text = "Send SMS";
+            sendSMSToolStripMenuItem.Text = "Add Permission";
             // 
             // sennEMAILToolStripMenuItem
             // 
             sennEMAILToolStripMenuItem.Name = "sennEMAILToolStripMenuItem";
             sennEMAILToolStripMenuItem.Size = new Size(210, 24);
-            sennEMAILToolStripMenuItem.Text = "Senn EMAIL";
+            sennEMAILToolStripMenuItem.Text = "Send SMS";
             // 
             // addUserToolStripMenuItem
             // 
             addUserToolStripMenuItem.Name = "addUserToolStripMenuItem";
             addUserToolStripMenuItem.Size = new Size(210, 24);
-            addUserToolStripMenuItem.Text = "Add User";
+            addUserToolStripMenuItem.Text = "Send EMAIL";
             addUserToolStripMenuItem.Click += addUserToolStripMenuItem_Click;
             // 
             // lblCount
@@ -116,14 +122,6 @@
             lblCount.Size = new Size(51, 20);
             lblCount.TabIndex = 3;
             lblCount.Text = "label1";
-            // 
-            // textBox1
-            // 
-            textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            textBox1.Location = new Point(1119, 366);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(373, 27);
-            textBox1.TabIndex = 4;
             // 
             // btnAddNew
             // 
@@ -138,23 +136,105 @@
             btnAddNew.UseVisualStyleBackColor = false;
             btnAddNew.Click += btnAddNew_Click;
             // 
-            // comboBox1
+            // cbFilter
             // 
-            comboBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(840, 366);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(267, 28);
-            comboBox1.TabIndex = 6;
+            cbFilter.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cbFilter.FormattingEnabled = true;
+            cbFilter.Location = new Point(840, 374);
+            cbFilter.Name = "cbFilter";
+            cbFilter.Size = new Size(267, 28);
+            cbFilter.TabIndex = 28;
+            cbFilter.SelectedIndexChanged += cbFilter_SelectedIndexChanged;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            txtSearch.Location = new Point(1119, 374);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(373, 27);
+            txtSearch.TabIndex = 27;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // btnNext
+            // 
+            btnNext.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnNext.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+            btnNext.Location = new Point(155, 815);
+            btnNext.Name = "btnNext";
+            btnNext.Size = new Size(80, 29);
+            btnNext.TabIndex = 25;
+            btnNext.Text = "Next";
+            btnNext.UseVisualStyleBackColor = true;
+            btnNext.Click += btnNext_Click;
+            // 
+            // btnPrevious
+            // 
+            btnPrevious.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnPrevious.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+            btnPrevious.Location = new Point(300, 816);
+            btnPrevious.Name = "btnPrevious";
+            btnPrevious.Size = new Size(80, 29);
+            btnPrevious.TabIndex = 26;
+            btnPrevious.Text = "Previous";
+            btnPrevious.UseVisualStyleBackColor = true;
+            btnPrevious.Click += btnPrevious_Click;
+            // 
+            // cbSizePages
+            // 
+            cbSizePages.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            cbSizePages.FormattingEnabled = true;
+            cbSizePages.Location = new Point(13, 816);
+            cbSizePages.Name = "cbSizePages";
+            cbSizePages.Size = new Size(80, 28);
+            cbSizePages.TabIndex = 23;
+            cbSizePages.SelectedIndexChanged += cbSizePages_SelectedIndexChanged;
+            // 
+            // cbPages
+            // 
+            cbPages.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            cbPages.FormattingEnabled = true;
+            cbPages.Location = new Point(400, 816);
+            cbPages.Name = "cbPages";
+            cbPages.Size = new Size(80, 28);
+            cbPages.TabIndex = 24;
+            cbPages.SelectedIndexChanged += cbPages_SelectedIndexChanged;
+            // 
+            // lblTotalPages
+            // 
+            lblTotalPages.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblTotalPages.AutoSize = true;
+            lblTotalPages.Font = new Font("Segoe UI", 9F);
+            lblTotalPages.Location = new Point(108, 819);
+            lblTotalPages.Name = "lblTotalPages";
+            lblTotalPages.Size = new Size(17, 20);
+            lblTotalPages.TabIndex = 21;
+            lblTotalPages.Text = "0";
+            // 
+            // lblPageNumber
+            // 
+            lblPageNumber.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblPageNumber.AutoSize = true;
+            lblPageNumber.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblPageNumber.Location = new Point(255, 817);
+            lblPageNumber.Name = "lblPageNumber";
+            lblPageNumber.Size = new Size(24, 28);
+            lblPageNumber.TabIndex = 22;
+            lblPageNumber.Text = "0";
             // 
             // frmUserManagements
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1504, 872);
-            Controls.Add(comboBox1);
+            Controls.Add(cbFilter);
+            Controls.Add(txtSearch);
+            Controls.Add(btnNext);
+            Controls.Add(btnPrevious);
+            Controls.Add(cbSizePages);
+            Controls.Add(cbPages);
+            Controls.Add(lblTotalPages);
+            Controls.Add(lblPageNumber);
             Controls.Add(btnAddNew);
-            Controls.Add(textBox1);
             Controls.Add(lblCount);
             Controls.Add(dgvUsers);
             Name = "frmUserManagements";
@@ -162,9 +242,15 @@
             Load += frmUserManagements_Load;
             Controls.SetChildIndex(dgvUsers, 0);
             Controls.SetChildIndex(lblCount, 0);
-            Controls.SetChildIndex(textBox1, 0);
             Controls.SetChildIndex(btnAddNew, 0);
-            Controls.SetChildIndex(comboBox1, 0);
+            Controls.SetChildIndex(lblPageNumber, 0);
+            Controls.SetChildIndex(lblTotalPages, 0);
+            Controls.SetChildIndex(cbPages, 0);
+            Controls.SetChildIndex(cbSizePages, 0);
+            Controls.SetChildIndex(btnPrevious, 0);
+            Controls.SetChildIndex(btnNext, 0);
+            Controls.SetChildIndex(txtSearch, 0);
+            Controls.SetChildIndex(cbFilter, 0);
             ((System.ComponentModel.ISupportInitialize)dgvUsers).EndInit();
             contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
@@ -175,9 +261,7 @@
 
         private DataGridView dgvUsers;
         private Label lblCount;
-        private TextBox textBox1;
         private Button btnAddNew;
-        private ComboBox comboBox1;
         private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem showInfoToolStripMenuItem;
         private ToolStripMenuItem updateInfoToolStripMenuItem;
@@ -185,5 +269,13 @@
         private ToolStripMenuItem sendSMSToolStripMenuItem;
         private ToolStripMenuItem sennEMAILToolStripMenuItem;
         private ToolStripMenuItem addUserToolStripMenuItem;
+        private ComboBox cbFilter;
+        private TextBox txtSearch;
+        private Button btnNext;
+        private Button btnPrevious;
+        private ComboBox cbSizePages;
+        private ComboBox cbPages;
+        private Label lblTotalPages;
+        private Label lblPageNumber;
     }
 }

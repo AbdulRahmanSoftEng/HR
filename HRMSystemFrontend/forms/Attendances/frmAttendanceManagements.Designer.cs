@@ -40,14 +40,20 @@
             rbCheckIn = new RadioButton();
             label2 = new Label();
             label3 = new Label();
-            cbFilterTypes = new ComboBox();
             groupBox2 = new GroupBox();
-            dgvEmployees = new DataGridView();
+            dgvAttendances = new DataGridView();
+            cbFilter = new ComboBox();
+            cbPages = new ComboBox();
             txtSearch = new TextBox();
+            lblPageNumber = new Label();
+            btnNext = new Button();
+            lblTotalPages = new Label();
+            btnPrevious = new Button();
+            cbSizePages = new ComboBox();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvEmployees).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAttendances).BeginInit();
             SuspendLayout();
             // 
             // ctrlTodayAttendanceStatistices1
@@ -83,9 +89,10 @@
             // 
             // lblCount
             // 
+            lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblCount.Location = new Point(29, 396);
+            lblCount.Location = new Point(9, 394);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(149, 20);
             lblCount.TabIndex = 4;
@@ -177,22 +184,19 @@
             label3.TabIndex = 4;
             label3.Text = "Employee ID:";
             // 
-            // cbFilterTypes
-            // 
-            cbFilterTypes.FormattingEnabled = true;
-            cbFilterTypes.Location = new Point(489, 45);
-            cbFilterTypes.Name = "cbFilterTypes";
-            cbFilterTypes.RightToLeft = RightToLeft.Yes;
-            cbFilterTypes.Size = new Size(370, 28);
-            cbFilterTypes.TabIndex = 3;
-            // 
             // groupBox2
             // 
             groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            groupBox2.Controls.Add(dgvEmployees);
-            groupBox2.Controls.Add(txtSearch);
+            groupBox2.Controls.Add(dgvAttendances);
             groupBox2.Controls.Add(lblCount);
-            groupBox2.Controls.Add(cbFilterTypes);
+            groupBox2.Controls.Add(cbFilter);
+            groupBox2.Controls.Add(cbPages);
+            groupBox2.Controls.Add(txtSearch);
+            groupBox2.Controls.Add(lblPageNumber);
+            groupBox2.Controls.Add(btnNext);
+            groupBox2.Controls.Add(lblTotalPages);
+            groupBox2.Controls.Add(btnPrevious);
+            groupBox2.Controls.Add(cbSizePages);
             groupBox2.Location = new Point(12, 426);
             groupBox2.Name = "groupBox2";
             groupBox2.RightToLeft = RightToLeft.No;
@@ -201,25 +205,101 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Attendance Records";
             // 
-            // dgvEmployees
+            // dgvAttendances
             // 
-            dgvEmployees.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvEmployees.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvEmployees.BackgroundColor = Color.FromArgb(224, 224, 224);
-            dgvEmployees.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEmployees.Location = new Point(29, 85);
-            dgvEmployees.Name = "dgvEmployees";
-            dgvEmployees.RightToLeft = RightToLeft.No;
-            dgvEmployees.RowHeadersWidth = 51;
-            dgvEmployees.Size = new Size(1418, 304);
-            dgvEmployees.TabIndex = 17;
+            dgvAttendances.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAttendances.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAttendances.BackgroundColor = Color.FromArgb(224, 224, 224);
+            dgvAttendances.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAttendances.Location = new Point(6, 64);
+            dgvAttendances.Name = "dgvAttendances";
+            dgvAttendances.RightToLeft = RightToLeft.No;
+            dgvAttendances.RowHeadersWidth = 51;
+            dgvAttendances.Size = new Size(1466, 318);
+            dgvAttendances.TabIndex = 17;
+            // 
+            // cbFilter
+            // 
+            cbFilter.FormattingEnabled = true;
+            cbFilter.Location = new Point(394, 31);
+            cbFilter.Name = "cbFilter";
+            cbFilter.Size = new Size(267, 28);
+            cbFilter.TabIndex = 19;
+            cbFilter.SelectedIndexChanged += cbFilter_SelectedIndexChanged;
+            // 
+            // cbPages
+            // 
+            cbPages.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            cbPages.FormattingEnabled = true;
+            cbPages.Location = new Point(1003, 390);
+            cbPages.Name = "cbPages";
+            cbPages.Size = new Size(80, 28);
+            cbPages.TabIndex = 21;
+            cbPages.SelectedIndexChanged += cbPages_SelectedIndexChanged;
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(29, 45);
+            txtSearch.Location = new Point(6, 31);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(443, 27);
-            txtSearch.TabIndex = 16;
+            txtSearch.Size = new Size(373, 27);
+            txtSearch.TabIndex = 18;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // lblPageNumber
+            // 
+            lblPageNumber.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lblPageNumber.AutoSize = true;
+            lblPageNumber.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblPageNumber.Location = new Point(1204, 390);
+            lblPageNumber.Name = "lblPageNumber";
+            lblPageNumber.Size = new Size(24, 28);
+            lblPageNumber.TabIndex = 17;
+            lblPageNumber.Text = "0";
+            // 
+            // btnNext
+            // 
+            btnNext.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnNext.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+            btnNext.Location = new Point(1234, 390);
+            btnNext.Name = "btnNext";
+            btnNext.Size = new Size(80, 29);
+            btnNext.TabIndex = 22;
+            btnNext.Text = "Next";
+            btnNext.UseVisualStyleBackColor = true;
+            btnNext.Click += btnNext_Click;
+            // 
+            // lblTotalPages
+            // 
+            lblTotalPages.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lblTotalPages.AutoSize = true;
+            lblTotalPages.Font = new Font("Segoe UI", 9F);
+            lblTotalPages.Location = new Point(1344, 394);
+            lblTotalPages.Name = "lblTotalPages";
+            lblTotalPages.Size = new Size(17, 20);
+            lblTotalPages.TabIndex = 16;
+            lblTotalPages.Text = "0";
+            // 
+            // btnPrevious
+            // 
+            btnPrevious.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnPrevious.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+            btnPrevious.Location = new Point(1110, 390);
+            btnPrevious.Name = "btnPrevious";
+            btnPrevious.Size = new Size(80, 29);
+            btnPrevious.TabIndex = 23;
+            btnPrevious.Text = "Previous";
+            btnPrevious.UseVisualStyleBackColor = true;
+            btnPrevious.Click += btnPrevious_Click;
+            // 
+            // cbSizePages
+            // 
+            cbSizePages.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            cbSizePages.FormattingEnabled = true;
+            cbSizePages.Location = new Point(1376, 390);
+            cbSizePages.Name = "cbSizePages";
+            cbSizePages.Size = new Size(80, 28);
+            cbSizePages.TabIndex = 20;
+            cbSizePages.SelectedIndexChanged += cbSizePages_SelectedIndexChanged;
             // 
             // frmAttendanceManagements
             // 
@@ -245,7 +325,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvEmployees).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAttendances).EndInit();
             ResumeLayout(false);
         }
 
@@ -263,9 +343,15 @@
         private Label label2;
         private Label label3;
         private PictureBox pictureBox3;
-        private ComboBox cbFilterTypes;
         private GroupBox groupBox2;
-        private DataGridView dgvEmployees;
+        private DataGridView dgvAttendances;
+        private ComboBox cbFilter;
+        private ComboBox cbPages;
         private TextBox txtSearch;
+        private Label lblPageNumber;
+        private Button btnNext;
+        private Label lblTotalPages;
+        private Button btnPrevious;
+        private ComboBox cbSizePages;
     }
 }

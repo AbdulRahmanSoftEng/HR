@@ -10,8 +10,6 @@ namespace HRMSystemFrontend.DTOs.Attendance
     {
         public int AttendanceID { get; set; }
 
-        public int EmployeeID { get; set; }
-
         // اسم الموظف لعرضه في شاشة الحضور
         public string FullName { get; set; }
 

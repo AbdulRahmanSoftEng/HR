@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DataAccess.Data;
+using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Department;
 
 namespace BuisnessLogic
@@ -98,9 +99,14 @@ namespace BuisnessLogic
         // Get All Departments
         // =========================================
 
-        public static List<DepartmentDTO> GetAllDepartments()
+        public static PagedResultDTO<DepartmentDTO> GetAllDepartments(SearchDTO search)
         {
-            return DepartmentData.GetAllDepartments();
+            return DepartmentData.GetAllDepartments(search);
+        }
+
+        public static List<SimpleDepartmentDTO> GetAllDepartmentsByStatus(bool status)
+        {
+            return DepartmentData.GetAllDepartmentsByStatus(status);
         }
 
 
