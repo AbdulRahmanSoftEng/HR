@@ -3,6 +3,19 @@
   "WorkspaceRootPath": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\userlogininfodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5E88E456-0660-50D6-7B4F-779BBC1EBE8E}|..\\BuisnessLogic\\BuisnessLogic.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\buisnesslogic\\clsuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\hrmsystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\hrmsystem\\controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|solutionrelative:controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -21,13 +34,6 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\employee\\activeemployeesdropdowndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\hrmsystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5E88E456-0660-50D6-7B4F-779BBC1EBE8E}|..\\BuisnessLogic\\BuisnessLogic.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\buisnesslogic\\clsuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\data\\userdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -93,16 +99,10 @@
       "RelativeMoniker": "D:0:0:{F80BB69C-3C5D-65B1-2A7D-ED8F9FBCDCE1}|HRMSystem.csproj|solutionrelative:controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\fulluserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\userlogininfodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0C1238F-3EC8-20F4-994E-AB5AB921761B}|..\\DataAccess\\DataAccess.csproj|d:\\allprojects\\roadmapweb\\projects\\hr\\dataaccess\\dtos\\user\\userwithroledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -128,11 +128,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 132,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 33,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 18,
               "Title": "RPermissionController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\RPermissionController.cs",
               "RelativeDocumentMoniker": "Controllers\\RPermissionController.cs",
@@ -145,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 20,
               "Title": "RolePermissionData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\RolePermissionData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\RolePermissionData.cs",
@@ -158,21 +158,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "EmployeesController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\EmployeesController.cs",
               "RelativeDocumentMoniker": "Controllers\\EmployeesController.cs",
-              "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\EmployeesController.cs*",
-              "RelativeToolTip": "Controllers\\EmployeesController.cs*",
+              "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\EmployeesController.cs",
+              "RelativeToolTip": "Controllers\\EmployeesController.cs",
               "ViewState": "AgIAAOsAAAAAAAAAAAAqwAsBAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:37:41.73Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 19,
               "Title": "Employee.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\Employee.cs",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\Employee.cs",
@@ -181,12 +180,11 @@
               "ViewState": "AgIAAEYAAAAAAAAAAADgv04AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:36:28.254Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "PagedResultDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Commons\\PagedResultDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Commons\\PagedResultDTO.cs",
@@ -195,12 +193,11 @@
               "ViewState": "AgIAAAoAAAAAAAAAAAAzwBAAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:33:05.06Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "PaginationDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Commons\\PaginationDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Commons\\PaginationDTO.cs",
@@ -213,7 +210,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "EmployeeData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\EmployeeData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\EmployeeData.cs",
@@ -222,12 +219,11 @@
               "ViewState": "AgIAABgAAAAAAAAAAAAswCEAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:19:31.043Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "DepartmentsController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\DepartmentsController.cs",
               "RelativeDocumentMoniker": "Controllers\\DepartmentsController.cs",
@@ -236,12 +232,11 @@
               "ViewState": "AgIAAA0AAAAAAAAAAAAAABcAAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T14:54:20.354Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "Department.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\Department.cs",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\Department.cs",
@@ -250,12 +245,11 @@
               "ViewState": "AgIAAFsAAAAAAAAAAIA0wGcAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T14:53:29.038Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 23,
               "Title": "DepartmentDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Department\\DepartmentDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Department\\DepartmentDTO.cs",
@@ -268,7 +262,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "SimpleDepartmentDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Department\\SimpleDepartmentDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Department\\SimpleDepartmentDTO.cs",
@@ -277,12 +271,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T14:52:17.922Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "DepartmentData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\DepartmentData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\DepartmentData.cs",
@@ -291,12 +284,11 @@
               "ViewState": "AgIAADIAAAAAAAAAAAAewEAAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T14:51:16.66Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 26,
               "Title": "Dashboard.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\Dashboard.cs",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\Dashboard.cs",
@@ -309,7 +301,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 27,
               "Title": "TodayAttendanceRecords.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Attendance\\TodayAttendanceRecords.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Attendance\\TodayAttendanceRecords.cs",
@@ -322,7 +314,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "TodayAttendanceRecordPagination.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Attendance\\TodayAttendanceRecordPagination.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Attendance\\TodayAttendanceRecordPagination.cs",
@@ -335,7 +327,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "RecentAttendanceDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Dashbord\\RecentAttendanceDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Dashbord\\RecentAttendanceDTO.cs",
@@ -348,7 +340,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "ActiveEmployeesDropdownDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Employee\\ActiveEmployeesDropdownDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Employee\\ActiveEmployeesDropdownDTO.cs",
@@ -357,12 +349,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T16:06:37.131Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "AttendanceController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\AttendanceController.cs",
               "RelativeDocumentMoniker": "Controllers\\AttendanceController.cs",
@@ -371,12 +362,11 @@
               "ViewState": "AgIAACEAAAAAAAAAAAAAAC0AAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T15:23:53.709Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "Attendance.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\Attendance.cs",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\Attendance.cs",
@@ -385,12 +375,11 @@
               "ViewState": "AgIAAEEAAAAAAAAAAAAnwEkAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T15:22:43.907Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "FullUserDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\FullUserDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\User\\FullUserDTO.cs",
@@ -403,7 +392,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "LoginDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\LoginDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\User\\LoginDTO.cs",
@@ -416,13 +405,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 1,
               "Title": "UserLoginInfoDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\UserLoginInfoDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\User\\UserLoginInfoDTO.cs",
               "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\UserLoginInfoDTO.cs",
               "RelativeToolTip": "..\\DataAccess\\DTOs\\User\\UserLoginInfoDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T15:16:19.622Z",
               "OwnerCaption": "%2"
@@ -442,7 +431,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 28,
               "Title": "TodayAttendanceStatisticsDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Attendance\\TodayAttendanceStatisticsDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Attendance\\TodayAttendanceStatisticsDTO.cs",
@@ -455,7 +444,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 17,
               "Title": "DashboardData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\DashboardData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\DashboardData.cs",
@@ -464,7 +453,6 @@
               "ViewState": "AgIAADAAAAAAAAAAAAD4vzkAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T14:53:01.597Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -508,7 +496,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "AttendanceData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\AttendanceData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\AttendanceData.cs",
@@ -517,40 +505,37 @@
               "ViewState": "AgIAALIAAAAAAAAAAAAQwK8AAABUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T19:57:22.254Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "UserController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "Controllers\\UserController.cs",
               "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\UserController.cs",
               "RelativeToolTip": "Controllers\\UserController.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAkwKQAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T18:53:21.526Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 2,
               "Title": "clsUser.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\clsUser.cs",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\clsUser.cs",
               "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\clsUser.cs",
               "RelativeToolTip": "..\\BuisnessLogic\\clsUser.cs",
-              "ViewState": "AgIAAL4AAAAAAAAAAAAAAL8AAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAtwBkAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T18:49:04.521Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 24,
               "Title": "BuisnessLogic",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\BuisnessLogic\\BuisnessLogic.csproj",
               "RelativeDocumentMoniker": "..\\BuisnessLogic\\BuisnessLogic.csproj",
@@ -563,7 +548,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "UserData.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\Data\\UserData.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\Data\\UserData.cs",
@@ -572,20 +557,20 @@
               "ViewState": "AgIAABIAAAAAAAAAAAAswB8AAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T18:46:14.048Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 0,
               "Title": "UserDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\UserDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\User\\UserDTO.cs",
               "ToolTip": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\User\\UserDTO.cs",
               "RelativeToolTip": "..\\DataAccess\\DTOs\\User\\UserDTO.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAA5wBEAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA1wBEAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T18:45:47.13Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -603,7 +588,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "AttendanceDTO.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DTOs\\Attendance\\AttendanceDTO.cs",
               "RelativeDocumentMoniker": "..\\DataAccess\\DTOs\\Attendance\\AttendanceDTO.cs",
@@ -612,12 +597,11 @@
               "ViewState": "AgIAABEAAAAAAAAAAAAAABQAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T16:54:50.909Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 29,
               "Title": "DashboardController.cs",
               "DocumentMoniker": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\HRMSystem\\Controllers\\DashboardController.cs",
               "RelativeDocumentMoniker": "Controllers\\DashboardController.cs",

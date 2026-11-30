@@ -46,6 +46,7 @@ namespace HRMSystemFrontend.forms.Commons
             lblDescForm = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             panel2 = new Panel();
+            lblRoleName = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -57,6 +58,7 @@ namespace HRMSystemFrontend.forms.Commons
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(lblCurrentUser);
             panel1.Controls.Add(lblTimeShared);
             panel1.Controls.Add(lblDateShared);
             panel1.Controls.Add(lblTitleForm);
@@ -66,7 +68,7 @@ namespace HRMSystemFrontend.forms.Commons
             panel1.Controls.Add(panel3);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(pictureBox6);
-            panel1.Controls.Add(lblCurrentUser);
+            panel1.Controls.Add(lblRoleName);
             panel1.Controls.Add(pictureBox2);
             panel1.Controls.Add(lblDescForm);
             panel1.Dock = DockStyle.Top;
@@ -82,7 +84,7 @@ namespace HRMSystemFrontend.forms.Commons
             lblTimeShared.BackColor = Color.Transparent;
             lblTimeShared.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblTimeShared.ForeColor = Color.FromArgb(7, 94, 213);
-            lblTimeShared.Location = new Point(1313, 13);
+            lblTimeShared.Location = new Point(1343, 13);
             lblTimeShared.Name = "lblTimeShared";
             lblTimeShared.RightToLeft = RightToLeft.No;
             lblTimeShared.Size = new Size(120, 58);
@@ -96,7 +98,7 @@ namespace HRMSystemFrontend.forms.Commons
             lblDateShared.BackColor = Color.Transparent;
             lblDateShared.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDateShared.ForeColor = Color.FromArgb(7, 94, 213);
-            lblDateShared.Location = new Point(1123, 13);
+            lblDateShared.Location = new Point(1151, 13);
             lblDateShared.Name = "lblDateShared";
             lblDateShared.RightToLeft = RightToLeft.No;
             lblDateShared.Size = new Size(145, 58);
@@ -130,7 +132,7 @@ namespace HRMSystemFrontend.forms.Commons
             // 
             pictureBox7.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pictureBox7.Image = Properties.Resources.time;
-            pictureBox7.Location = new Point(1274, 29);
+            pictureBox7.Location = new Point(1302, 29);
             pictureBox7.Margin = new Padding(3, 5, 3, 5);
             pictureBox7.Name = "pictureBox7";
             pictureBox7.Size = new Size(33, 27);
@@ -142,7 +144,7 @@ namespace HRMSystemFrontend.forms.Commons
             // 
             pictureBox4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pictureBox4.Image = Properties.Resources.date;
-            pictureBox4.Location = new Point(1084, 29);
+            pictureBox4.Location = new Point(1107, 29);
             pictureBox4.Margin = new Padding(3, 5, 3, 5);
             pictureBox4.Name = "pictureBox4";
             pictureBox4.Size = new Size(33, 27);
@@ -186,20 +188,21 @@ namespace HRMSystemFrontend.forms.Commons
             // 
             lblCurrentUser.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             lblCurrentUser.BackColor = Color.Transparent;
-            lblCurrentUser.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCurrentUser.ForeColor = Color.FromArgb(128, 128, 255);
-            lblCurrentUser.Location = new Point(875, 20);
+            lblCurrentUser.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblCurrentUser.ForeColor = Color.FromArgb(7, 94, 213);
+            lblCurrentUser.Location = new Point(858, 25);
             lblCurrentUser.Name = "lblCurrentUser";
             lblCurrentUser.RightToLeft = RightToLeft.No;
-            lblCurrentUser.Size = new Size(203, 45);
+            lblCurrentUser.Size = new Size(243, 30);
             lblCurrentUser.TabIndex = 0;
+            lblCurrentUser.Text = "AbdulRahman";
             lblCurrentUser.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pictureBox2
             // 
             pictureBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pictureBox2.Image = Properties.Resources.current_user;
-            pictureBox2.Location = new Point(840, 25);
+            pictureBox2.Location = new Point(823, 25);
             pictureBox2.Margin = new Padding(3, 8, 3, 8);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(29, 35);
@@ -235,6 +238,20 @@ namespace HRMSystemFrontend.forms.Commons
             panel2.Name = "panel2";
             panel2.Size = new Size(1478, 15);
             panel2.TabIndex = 1;
+            // 
+            // lblRoleName
+            // 
+            lblRoleName.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            lblRoleName.BackColor = Color.Transparent;
+            lblRoleName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblRoleName.ForeColor = Color.Gray;
+            lblRoleName.Location = new Point(858, 54);
+            lblRoleName.Name = "lblRoleName";
+            lblRoleName.RightToLeft = RightToLeft.No;
+            lblRoleName.Size = new Size(243, 20);
+            lblRoleName.TabIndex = 0;
+            lblRoleName.Text = "super admin";
+            lblRoleName.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // frmHeader
             // 
@@ -279,5 +296,6 @@ namespace HRMSystemFrontend.forms.Commons
         private Label lblDescForm;
         private Label lblTitleForm;
         private PictureBox pictureBox7;
+        private Label lblRoleName;
     }
 }

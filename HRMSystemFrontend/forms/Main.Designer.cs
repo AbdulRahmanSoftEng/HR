@@ -54,29 +54,32 @@ namespace HRMSystemFrontend.forms
             menuStripMain.Items.AddRange(new ToolStripItem[] { dashboarToolStripMenuItem, attendancesToolStripMenuItem, employeesToolStripMenuItem, departmentsToolStripMenuItem, usersToolStripMenuItem, rolePermissionsToolStripMenuItem, settingsToolStripMenuItem });
             menuStripMain.Location = new Point(0, 0);
             menuStripMain.Name = "menuStripMain";
-            menuStripMain.Size = new Size(1668, 28);
+            menuStripMain.Size = new Size(1668, 44);
             menuStripMain.TabIndex = 1;
             menuStripMain.Text = "menuStrip1";
             // 
             // dashboarToolStripMenuItem
             // 
             dashboarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageDashbordToolStripMenuItem });
+            dashboarToolStripMenuItem.Image = Resources.dashboard;
             dashboarToolStripMenuItem.Name = "dashboarToolStripMenuItem";
-            dashboarToolStripMenuItem.Size = new Size(87, 24);
+            dashboarToolStripMenuItem.Padding = new Padding(8);
+            dashboarToolStripMenuItem.Size = new Size(113, 40);
             dashboarToolStripMenuItem.Text = "Dashboar";
             // 
             // manageDashbordToolStripMenuItem
             // 
             manageDashbordToolStripMenuItem.Name = "manageDashbordToolStripMenuItem";
-            manageDashbordToolStripMenuItem.Size = new Size(213, 26);
+            manageDashbordToolStripMenuItem.Size = new Size(224, 26);
             manageDashbordToolStripMenuItem.Text = "manage dashbord";
             manageDashbordToolStripMenuItem.Click += manageDashbordToolStripMenuItem_Click;
             // 
             // attendancesToolStripMenuItem
             // 
             attendancesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { attendancesToolStripMenuItem1 });
+            attendancesToolStripMenuItem.Image = Resources.check;
             attendancesToolStripMenuItem.Name = "attendancesToolStripMenuItem";
-            attendancesToolStripMenuItem.Size = new Size(105, 24);
+            attendancesToolStripMenuItem.Size = new Size(125, 40);
             attendancesToolStripMenuItem.Text = "Attendances";
             // 
             // attendancesToolStripMenuItem1
@@ -89,8 +92,9 @@ namespace HRMSystemFrontend.forms
             // employeesToolStripMenuItem
             // 
             employeesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageEmployeesToolStripMenuItem });
+            employeesToolStripMenuItem.Image = Resources.employees_svgrepo_com;
             employeesToolStripMenuItem.Name = "employeesToolStripMenuItem";
-            employeesToolStripMenuItem.Size = new Size(95, 24);
+            employeesToolStripMenuItem.Size = new Size(115, 34);
             employeesToolStripMenuItem.Text = "Employees";
             // 
             // manageEmployeesToolStripMenuItem
@@ -103,8 +107,9 @@ namespace HRMSystemFrontend.forms
             // departmentsToolStripMenuItem
             // 
             departmentsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageDepartmentsToolStripMenuItem });
+            departmentsToolStripMenuItem.Image = Resources.hierarchical_structure;
             departmentsToolStripMenuItem.Name = "departmentsToolStripMenuItem";
-            departmentsToolStripMenuItem.Size = new Size(109, 24);
+            departmentsToolStripMenuItem.Size = new Size(129, 40);
             departmentsToolStripMenuItem.Text = "Departments";
             // 
             // manageDepartmentsToolStripMenuItem
@@ -117,8 +122,9 @@ namespace HRMSystemFrontend.forms
             // usersToolStripMenuItem
             // 
             usersToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { userManagementsToolStripMenuItem });
+            usersToolStripMenuItem.Image = Resources.users_alt;
             usersToolStripMenuItem.Name = "usersToolStripMenuItem";
-            usersToolStripMenuItem.Size = new Size(58, 24);
+            usersToolStripMenuItem.Size = new Size(78, 40);
             usersToolStripMenuItem.Text = "Users";
             // 
             // userManagementsToolStripMenuItem
@@ -131,22 +137,24 @@ namespace HRMSystemFrontend.forms
             // rolePermissionsToolStripMenuItem
             // 
             rolePermissionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageRolesAndPermissionsToolStripMenuItem });
+            rolePermissionsToolStripMenuItem.Image = Resources.role;
             rolePermissionsToolStripMenuItem.Name = "rolePermissionsToolStripMenuItem";
-            rolePermissionsToolStripMenuItem.Size = new Size(59, 24);
+            rolePermissionsToolStripMenuItem.Size = new Size(79, 40);
             rolePermissionsToolStripMenuItem.Text = "Roles";
             // 
             // manageRolesAndPermissionsToolStripMenuItem
             // 
             manageRolesAndPermissionsToolStripMenuItem.Name = "manageRolesAndPermissionsToolStripMenuItem";
-            manageRolesAndPermissionsToolStripMenuItem.Size = new Size(224, 26);
+            manageRolesAndPermissionsToolStripMenuItem.Size = new Size(182, 26);
             manageRolesAndPermissionsToolStripMenuItem.Text = "manage roles";
             manageRolesAndPermissionsToolStripMenuItem.Click += manageRolesAndPermissionsToolStripMenuItem_Click;
             // 
             // settingsToolStripMenuItem
             // 
             settingsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { managePermissionsToolStripMenuItem });
+            settingsToolStripMenuItem.Image = Resources.user_permissions;
             settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            settingsToolStripMenuItem.Size = new Size(99, 24);
+            settingsToolStripMenuItem.Size = new Size(119, 40);
             settingsToolStripMenuItem.Text = "Permissions";
             // 
             // managePermissionsToolStripMenuItem

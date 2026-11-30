@@ -120,9 +120,9 @@ namespace HRMSystemFrontend.forms.Attendances
 
                 if (statistics != null)
                 {
-                    ctrlTodayAttendanceStatistices1.SetAttendanceStatistics("Total Employees", statistics.TotalEmployees, Properties.Resources.current_user);
-                    ctrlTodayAttendanceStatistices2.SetAttendanceStatistics("Present Today", statistics.PresentToday, Properties.Resources.current_user);
-                    ctrlTodayAttendanceStatistices3.SetAttendanceStatistics("Absent Today", statistics.AbsentToday, Properties.Resources.current_user);
+                    ctrlTodayAttendanceStatistices1.SetAttendanceStatistics("Total Employees", statistics.TotalEmployees, Properties.Resources.employees);
+                    ctrlTodayAttendanceStatistices2.SetAttendanceStatistics("Present Today", statistics.PresentToday, Properties.Resources.calendar_check);
+                    ctrlTodayAttendanceStatistices3.SetAttendanceStatistics("Absent Today", statistics.AbsentToday, Properties.Resources.absence);
                 }
             }
             catch (Exception ex)

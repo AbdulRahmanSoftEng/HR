@@ -45,9 +45,10 @@ namespace HRMSystemFrontend.forms.Commons
             lblDateShared.Text = CurrentDate;
         }
 
-        private void _ShowCurrentUser(string CurrentUser)
+        private void _ShowCurrentUser(string fullName, string roleName)
         {
-            lblCurrentUser.Text = CurrentUser;
+            lblCurrentUser.Text = fullName;
+            lblRoleName.Text = roleName;
         }
 
         private void _ShowCurrentTime(string CurrentTime)
@@ -63,9 +64,9 @@ namespace HRMSystemFrontend.forms.Commons
             _ShowTitle(_Title, _Description);
 
             if(clsCurrentLogin.currentUser != null)
-                _ShowCurrentUser(clsCurrentLogin.currentUser.FullName);
+                _ShowCurrentUser(clsCurrentLogin.currentUser.FullName, clsCurrentLogin.currentUser.RoleName.ToLower());
             else
-                _ShowCurrentUser("Administrator");
+                _ShowCurrentUser("Administrator", "super admin");
         }
 
         private string _GetDateNow()

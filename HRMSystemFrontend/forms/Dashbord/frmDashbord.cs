@@ -45,10 +45,10 @@ namespace HRMSystemFrontend.forms.Dashbord
 
                 if (statistics != null)
                 {
-                    ctrlDashbordStatistics1.SetStatistics(statistics.ActiveEmployees, "Active Employees", Properties.Resources.current_user, 6, 66, 255);
-                    ctrlDashbordStatistics2.SetStatistics(statistics.ActiveDepartments, "Active Departments", Properties.Resources.current_user, 52, 99, 150);
-                    ctrlDashbordStatistics3.SetStatistics(statistics.TodayAttendance, "Today's Attendance", Properties.Resources.current_user, 44, 78, 66);
-                    ctrlDashbordStatistics4.SetStatistics(statistics.TodayAbsence, "Today's Absence", Properties.Resources.current_user, 174, 99, 100);
+                    ctrlDashbordStatistics1.SetStatistics(statistics.ActiveEmployees, "Active Employees", Properties.Resources.employees, 6, 66, 255);
+                    ctrlDashbordStatistics2.SetStatistics(statistics.ActiveDepartments, "Active Departments", Properties.Resources.hierarchical_structure, 52, 99, 150);
+                    ctrlDashbordStatistics3.SetStatistics(statistics.TodayAttendance, "Today's Attendance", Properties.Resources.calendar_check, 44, 78, 66);
+                    ctrlDashbordStatistics4.SetStatistics(statistics.TodayAbsence, "Today's Absence", Properties.Resources.absence, 174, 99, 100);
 
                     ShowChart(statistics);
                 }

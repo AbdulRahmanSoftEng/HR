@@ -35,6 +35,8 @@
             label2 = new Label();
             checkBox1 = new CheckBox();
             btnLogin = new Button();
+            label3 = new Label();
+            label4 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -127,11 +129,33 @@
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.Location = new Point(39, 621);
+            label3.Name = "label3";
+            label3.Size = new Size(287, 20);
+            label3.TabIndex = 4;
+            label3.Text = "Development By: Abdulrahman Al-Moshki";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.Location = new Point(862, 621);
+            label4.Name = "label4";
+            label4.Size = new Size(93, 20);
+            label4.TabIndex = 4;
+            label4.Text = "version: 1.0.1";
+            // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1000, 650);
+            Controls.Add(label4);
+            Controls.Add(label3);
             Controls.Add(btnLogin);
             Controls.Add(checkBox1);
             Controls.Add(label2);
@@ -157,5 +181,7 @@
         private Label label2;
         private CheckBox checkBox1;
         private Button btnLogin;
+        private Label label3;
+        private Label label4;
     }
 }

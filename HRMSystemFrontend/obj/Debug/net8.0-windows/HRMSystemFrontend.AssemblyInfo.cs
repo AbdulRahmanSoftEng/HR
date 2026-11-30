@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HRMSystemFrontend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+95229cc95b3e387d7cddcda5a58f4e738c89da5f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ba8ded4d6d0189fe306af51f6bea57bf9d888069")]
 [assembly: System.Reflection.AssemblyProductAttribute("HRMSystemFrontend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HRMSystemFrontend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
