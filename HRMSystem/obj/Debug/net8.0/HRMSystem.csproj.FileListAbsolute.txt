@@ -126,3 +126,5 @@ D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\obj\Debug\net8.0\HotReload\brows
 D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\obj\Debug\net8.0\HotReload\browser-tools-key.private.json
 D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\obj\Debug\net8.0\jsmodules\jsmodules.build.manifest.json
 D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\obj\Debug\net8.0\scopedcss\scopedcss.cache
+D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\AllProjects\RoadMapWeb\Projects\HR\HRMSystem\bin\Debug\net8.0\System.Formats.Asn1.dll

@@ -99,6 +99,10 @@ namespace BuisnessLogic
         public bool EmployeeIsActive { get; set; }
         public DateTime CreatedAt { get; set; }
 
+        // token Authentication
+        public string? RefreshTokenHash { get; set; }
+        public DateTime? RefreshTokenExpiresAt { get; set; }
+        public DateTime? RefreshTokenRevokedAt { get; set; }
         public clsUser(
             FullUserDTO FUDTO,
             enMode cMode = enMode.AddNew,

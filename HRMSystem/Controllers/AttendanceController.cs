@@ -3,16 +3,22 @@ using DataAccess.DTOs.Attendance;
 using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Dashbord;
 using DataAccess.DTOs.Employee;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;
 
 namespace HRMSystem.Controllers
 {
-    [Route("api/Attendances")]
+    [Authorize] // this means: Every endpoints inside this controller, requered a valid JWT Token
+
     [ApiController]
+
+    [Route("api/Attendances")]
     public class AttendanceController : ControllerBase
     {
+        // step 1:
+        // git commit -m "add Atten
 
         // GET: api/Attendance/All
         [HttpGet("All", Name = "GetAllAttendance")]

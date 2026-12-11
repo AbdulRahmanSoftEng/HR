@@ -73,44 +73,6 @@ namespace HRMSystem.Controllers
             }
         }
 
-        // GET: api/User/Login
-        [HttpGet("Login/{username}/{password}", Name = "LoginUser")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<FullUserDTO> LoginUser(string username, string password)
-        {
-            if (string.IsNullOrWhiteSpace(username)
-                || string.IsNullOrWhiteSpace(password))
-            {
-                return BadRequest("Data is invalid");
-            }
-
-            try
-            {
-
-                clsUser user = BuisnessLogic.clsUser.LoginUser(username);
-                if (user == null)
-                    return NotFound($"dose not exists user by Username {username}");
-
-                if(!user.VerifyPassword(password))
-                {
-                    return Unauthorized("Invalid password");
-                }
-
-                return Ok(user.FUDTO);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(
-                        StatusCodes.Status500InternalServerError,
-                        "An unexpected error occurred." + ex.Message
-                    );
-            }
-        }
-
         // GET: api/User/Find by user id
         [HttpGet("{userID}", Name = "FindByUserID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
