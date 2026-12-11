@@ -7,8 +7,32 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
+// =====================================================
+// 6. CORS Configuration
+// =====================================================
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("HRSystemApiCorsPolicy", policy =>
+    {
+        policy
+            .WithOrigins(
+                "https://localhost:7218",
+                "http://localhost:5268"
+                )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+
+    });
+});
+
 var app = builder.Build();
 
+// =====================================================
+// 8. Configure HTTP Request Pipeline
+// =====================================================
+
+// Swagger
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -16,7 +40,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// HTTPS Redirection
 app.UseHttpsRedirection();
+
+// CORS
+app.UseCors("HRSystemApiCorsPolicy");
 
 app.UseAuthorization();
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "wpw9oJQ8/NE=",
+  "dgSpecHash": "Udop0qxuuo4=",
   "success": true,
   "projectFilePath": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DataAccess.csproj",
   "expectedPackageFiles": [
@@ -29,5 +29,15 @@
     "C:\\Users\\Asus\\.nuget\\packages\\system.security.cryptography.protecteddata\\8.0.0\\system.security.cryptography.protecteddata.8.0.0.nupkg.sha512",
     "C:\\Users\\Asus\\.nuget\\packages\\system.threading.ratelimiting\\8.0.0\\system.threading.ratelimiting.8.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DataAccess.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\AllProjects\\RoadMapWeb\\Projects\\HR\\DataAccess\\DataAccess.csproj",
+      "targetGraphs": []
+    }
+  ]
 }
