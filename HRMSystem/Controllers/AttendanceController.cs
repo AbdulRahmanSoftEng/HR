@@ -18,9 +18,10 @@ namespace HRMSystem.Controllers
     public class AttendanceController : ControllerBase
     {
         // step 1:
-        // git commit -m "add Atten
+        // git commit -m "add Authentaction to AttendanceController"
 
         // GET: api/Attendance/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All", Name = "GetAllAttendance")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -44,6 +45,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/Employees
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("EmpForAtt", Name = "GetAllActiveEmployeesDropdown")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -64,6 +66,7 @@ namespace HRMSystem.Controllers
         }
 
         // POST: api/Attendance/CheckIn
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("CheckIn", Name = "CheckInAttencance")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -99,6 +102,7 @@ namespace HRMSystem.Controllers
 
 
         // POST: api/Attendance/CheckOut
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("CheckOut", Name = "CheckOutAttencance")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -130,6 +134,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/ById
+        [Authorize(Roles = "Employee")]
         [HttpGet("ById/{attendanceID}", Name = "FindById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -158,6 +163,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/SearchByEmpId
+        [Authorize(Roles = "Employee")]
         [HttpGet("SearchByEmpId/{employeeId}", Name = "SearchAllAttendanceByEmpId")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -186,6 +192,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/Pagination
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Today", Name = "GetTodayAttendanceRecords")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -210,6 +217,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        //  api/Attendance/Statistics
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Statistics", Name = "GetTodayAttendanceStatistics")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -239,6 +248,7 @@ namespace HRMSystem.Controllers
 
         // GET: api/Attendance/get Attendance id by employee id
         // while return -1 where dose not hase any employee check in attendance for today
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("EmployeeID/{employeeId}", Name = "GetTodayAttendanceIDByEmpID")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
