@@ -2,15 +2,19 @@
 using BuisnessLogic.Utilities;
 using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/Users")]
     [ApiController]
     public class UserController : ControllerBase
     {
         // GET: api/User/All
+
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All", Name = "GetAllUser")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -34,7 +38,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-        // GET: api/User/All
+        // POST: api/User/AddNew
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("AddNew", Name = "AddNewUser")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -74,6 +79,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/User/Find by user id
+        [Authorize(Roles = "Employee")]
         [HttpGet("{userID}", Name = "FindByUserID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -105,6 +111,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/User/Find by emp id
+        [Authorize(Roles = "Employee")]
         [HttpGet("ByEmpID/{empId}", Name = "FindByEmpID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -135,7 +142,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-        // GET: api/User/UpdateStatus
+        // PUT: api/User/UpdateStatus
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("UpdateStatus", Name = "SetUserActiveStatus")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
