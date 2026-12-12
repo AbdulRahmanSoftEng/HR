@@ -1,16 +1,20 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Permission;
 using DataAccess.DTOs.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;
 
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/Permissions")]
     [ApiController]
     public class PermissionController : ControllerBase
     {
+        // GET: api/Permissions/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All", Name = "GetAllPermission")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -32,7 +36,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-
+        // GET: api/Permissions/ByUserId
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("ByUserId/{userId}", Name = "GetUserPermissionByUserID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -54,6 +59,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // POST: api/Permissions/AddNew
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("AddNew", Name = "AddNewPermission")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -88,6 +95,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // PUT: api/Permissions/Update
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("Update", Name = "UpdatePermission")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -124,7 +133,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-        // GET: api/User/Login
+        // GET: api/Permissions/Find/1
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Find/{permissionID}", Name = "FindByPermissionID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
