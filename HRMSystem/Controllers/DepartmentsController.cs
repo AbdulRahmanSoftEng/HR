@@ -4,13 +4,17 @@ using BuisnessLogic;
 using Microsoft.AspNetCore.Http.HttpResults;
 using DataAccess.DTOs.Department;
 using DataAccess.DTOs.Commons;
+using Microsoft.AspNetCore.Authorization;
 namespace HRMSystem.Controllers
 {
     //[Route("api/[controller]")]
+    [Authorize]
     [Route("api/Departements")]
     [ApiController]
     public class DepartmentsController : ControllerBase
     {
+        // GET: api/Departements/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All", Name = "GetAllDepartment")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -32,6 +36,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // GET: api/Departements/All/1 ?? 1 = Active or 0 = unactive
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All/{status}", Name = "GetAllDepartmentByStatus")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -51,7 +57,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-
+        // POST: api/Departements/AddNew
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("AddNew", Name = "AddNewDepartment")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -93,7 +100,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-
+        // PUT: api/Departements/Update
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("Update", Name = "UpdateDepartment")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -138,6 +146,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // GET: api/Departements/ById
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("ById/{id}", Name = "FindDepartmentById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -167,6 +177,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // PUT: api/Departements/DeActivate
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("DeActivate", Name = "DeActivateDepartment")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
