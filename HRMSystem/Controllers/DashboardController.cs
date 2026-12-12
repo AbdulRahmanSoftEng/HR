@@ -1,14 +1,18 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Dashbord;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/Dashboard")]
     [ApiController]
     public class DashboardController : ControllerBase
     {
+        // GET: api/Dashboard/Statistics
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Statistics", Name = "GetStatistics")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -33,7 +37,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-
+        // GET: api/Dashboard/RecentAttendances
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("RecentAttendances", Name = "GetRecentAttendances")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
