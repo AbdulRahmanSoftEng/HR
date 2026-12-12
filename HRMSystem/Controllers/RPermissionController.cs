@@ -1,14 +1,18 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Role;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/RPermission")]
     [ApiController]
     public class RPermissionController : ControllerBase
     {
+        // GET: api/RPermission/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All/{roleID}", Name = "GetPermissionsByRole")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -38,6 +42,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // POST: api/RPermission/Assign
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("Assign", Name = "AssignPermissionToRole")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -81,6 +87,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // DELETE: api/RPermission/Remove/1/2
+        [Authorize(Roles = "Super Admin")]
         [HttpDelete("{roleID}/{permissionID}", Name = "RemovePermissionFromRole")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
