@@ -2,17 +2,20 @@
 using BuisnessLogic;
 using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Employee;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/Employees")]
     [ApiController]
     public class EmployeesController : ControllerBase
     {
-       
+
         // GET: api/Employees/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Search", Name = "GetAllEmployees")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -36,6 +39,7 @@ namespace HRMSystem.Controllers
         }
 
         // POST: api/Employees/AddNew
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("AddNew", Name = "AddNewEmployee")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -79,6 +83,7 @@ namespace HRMSystem.Controllers
         }
 
         // PUT: api/Employees/Update?employeeId=1
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("Update", Name = "UpdateEmployee")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -134,6 +139,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Employees/ById/1
+        [Authorize(Roles = "Employee")]
         [HttpGet("ById/{id}", Name = "FindEmployeeById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -169,6 +175,7 @@ namespace HRMSystem.Controllers
         }
 
         // PUT: api/Employees/1/Status?isActive=false
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("{id:int}/Status", Name = "SetEmployeeActiveStatus")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -229,6 +236,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // DELETE: api/Employees/Delete/1
+        [Authorize(Roles = "Super Admin")]
         [HttpDelete("Delete/{employeeId}", Name = "DeleteEmployee")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -265,6 +274,7 @@ namespace HRMSystem.Controllers
 
 
         // GET: api/Attendance/Employees
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Active", Name = "GetActiveEmployees")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
