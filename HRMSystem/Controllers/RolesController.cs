@@ -1,15 +1,19 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Role;
 using DataAccess.DTOs.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HRMSystem.Controllers
 {
+    [Authorize]
     [Route("api/Roles")]
     [ApiController]
     public class RolesController : ControllerBase
     {
+        // GET: api/Roles/All
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("All", Name = "GetAllRoles")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -31,6 +35,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // POST: api/Roles/AddNew
+        [Authorize(Roles = "Super Admin")]
         [HttpPost("AddNew", Name = "AddNewRole")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -65,6 +71,8 @@ namespace HRMSystem.Controllers
             }
         }
 
+        // PUT: api/Roles/Update
+        [Authorize(Roles = "Super Admin")]
         [HttpPut("Update", Name = "UpdateRole")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -101,7 +109,8 @@ namespace HRMSystem.Controllers
             }
         }
 
-        // GET: api/User/Login
+        // GET: api/Roles/Find/1
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("Find/{roleID}", Name = "FindByRoleID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
