@@ -1,10 +1,11 @@
+using HRMSystem.Authorization;
+using HRSystemApi.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-using HRSystemApi.Authorization;
-using HRMSystem.Authorization;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -82,13 +83,33 @@ builder.Services.AddAuthorization(options =>
         policy.Requirements.Add(new UserOwnerOrAdminRequirement()));
 });
 
-// Add services to the container.
+// =====================================================
+// 3. Rate Limiting Configuration
+// =====================================================
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
+    options.AddPolicy("AuthLimiter", httpContext =>
+    {
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: ip,
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            });
+    });
+});
+
+// =====================================================
+// 4. Controllers Configuration
+// =====================================================
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 // =====================================================
 // 5. Swagger / OpenAPI Configuration
@@ -185,11 +206,21 @@ app.UseHttpsRedirection();
 // CORS
 app.UseCors("HRSystemApiCorsPolicy");
 
+// Rate Limiting
+app.UseRateLimiter();
+
 // Authentication
 app.UseAuthentication();
 
+// Authorization
 app.UseAuthorization();
 
+// Map Controllers
 app.MapControllers();
+
+
+// =====================================================
+// 9. Run Application
+// =====================================================
 
 app.Run();
