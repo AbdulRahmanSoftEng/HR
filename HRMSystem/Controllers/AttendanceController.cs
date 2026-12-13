@@ -3,6 +3,7 @@ using DataAccess.DTOs.Attendance;
 using DataAccess.DTOs.Commons;
 using DataAccess.DTOs.Dashbord;
 using DataAccess.DTOs.Employee;
+using HRMSystem.Controllers.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -17,8 +18,14 @@ namespace HRMSystem.Controllers
     [Route("api/Attendances")]
     public class AttendanceController : ControllerBase
     {
-        // step 1:
-        // git commit -m "add Authentaction to AttendanceController"
+        private readonly ILogger<AttendanceController> _logger;
+        private readonly IConfiguration _configuration;
+
+        public AttendanceController(ILogger<AttendanceController> logger, IConfiguration configuration)
+        {
+            _logger = logger;
+            _configuration = configuration;
+        }
 
         // GET: api/Attendance/All
         [Authorize(Roles = "Super Admin")]
@@ -134,7 +141,7 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/ById
-        [Authorize(Roles = "Employee")]
+        [Authorize(Roles = "Super Admin")]
         [HttpGet("ById/{attendanceID}", Name = "FindById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -163,19 +170,35 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/Attendance/SearchByEmpId
-        [Authorize(Roles = "Employee")]
+        [Authorize(Roles = "Employee,Super Admin")]
         [HttpGet("SearchByEmpId/{employeeId}", Name = "SearchAllAttendanceByEmpId")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<List<EmployeeDTO>> SearchAllAttendanceByEmpId(int employeeId)
+        public async Task<ActionResult<List<EmployeeDTO>>> SearchAllAttendanceByEmpId(
+            int employeeId,
+            // IAuthorizationService is injected directly into the action.
+            // It allows the controller to ask the authorization system
+            // whether the current user is allowed to access a specific resource.
+            [FromServices] IAuthorizationService authorizationService)
         {
             if (employeeId <= 0)
                 return BadRequest("Invalied Employee ID");
 
             try
             {
+
+                var authResult = await authorizationService.AuthorizeAsync(
+                User,
+                employeeId,
+                "EmployeeOwnerOrAdmin");
+
+                //_logger.LogWarning("login attempt failed for email: {authResult}", authResult.Succeeded);
+
+                if (!authResult.Succeeded)
+                    return Forbid(); // 403
+
                 var attendances = Attendance.GetByEmployee(employeeId);
                 if (attendances == null)
                     return NotFound($"Employee Attendances with ID {employeeId} was not found");

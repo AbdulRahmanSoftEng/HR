@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using HRSystemApi.Authorization;
+using HRMSystem.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,6 +63,24 @@ builder
         };
     });
 
+
+// =====================================================
+// 2. Authorization Configuration
+// =====================================================
+builder.Services.AddSingleton<IAuthorizationHandler, EmployeeOwnerOrAdminHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, UserOwnerOrAdminHandler>();
+
+// Register authorization services.
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("EmployeeOwnerOrAdmin", policy =>
+
+        policy.Requirements.Add(new EmployeeOwnerOrAdminRequirement()));
+
+    options.AddPolicy("UserOwnerOrAdmin", policy =>
+
+        policy.Requirements.Add(new UserOwnerOrAdminRequirement()));
+});
 
 // Add services to the container.
 

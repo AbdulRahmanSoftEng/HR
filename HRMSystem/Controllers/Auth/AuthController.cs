@@ -1,6 +1,7 @@
 ﻿using BuisnessLogic;
 using DataAccess.DTOs.Auth;
 using DataAccess.DTOs.User;
+using HRSystemApi.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -57,15 +58,9 @@ namespace HRMSystem.Controllers.Auth
                 // If the user is found and the password matches, create claims for the user
                 var claims = new[]
                 {
-                    // Unique identifier for the student
                     new Claim(ClaimTypes.NameIdentifier, user.UserID.ToString()),
-
-
-                    // Student email address
+                    new Claim(CustomClaimTypes.EmployeeId, user.EmployeeID.ToString()),
                     new Claim(ClaimTypes.Email, user.Username),
-
-
-                    // Role (Student or Admin) used later for authorization
                     new Claim(ClaimTypes.Role, user.RoleName)
                 };
 
