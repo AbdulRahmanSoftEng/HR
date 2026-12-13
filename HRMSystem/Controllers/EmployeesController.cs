@@ -145,7 +145,11 @@ namespace HRMSystem.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<EmployeeDTO> FindById(int id)
+        public async Task<ActionResult<EmployeeDTO>> FindById(int id,
+            // IAuthorizationService is injected directly into the action.
+            // It allows the controller to ask the authorization system
+            // whether the current user is allowed to access a specific resource.
+            [FromServices] IAuthorizationService authorizationService)
         {
             if (id <= 0)
             {
@@ -154,6 +158,18 @@ namespace HRMSystem.Controllers
 
             try
             {
+
+
+                var authResult = await authorizationService.AuthorizeAsync(
+                User,
+                id,
+                "EmployeeOwnerOrAdmin");
+
+                //_logger.LogWarning("login attempt failed for email: {authResult}", authResult.Succeeded);
+
+                if (!authResult.Succeeded)
+                    return Forbid(); // 403
+
                 Employee employee = Employee.Find(id);
 
                 if (employee == null)
