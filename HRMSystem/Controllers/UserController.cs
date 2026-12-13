@@ -79,13 +79,14 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/User/Find by user id
-        [Authorize(Roles = "Employee")]
+        [Authorize(Roles = "Employee,Super Admin")]
         [HttpGet("{userID}", Name = "FindByUserID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<FullUserDTO> FindByUserID(int userID)
+        public async  Task<ActionResult<FullUserDTO>> FindByUserID(int userID,
+            [FromServices] IAuthorizationService authorizationService)
         {
             if (userID <= 0 )
             {
@@ -94,6 +95,15 @@ namespace HRMSystem.Controllers
 
             try
             {
+
+                var authResult = await authorizationService.AuthorizeAsync(
+               User,
+               userID,
+               "UserOwnerOrAdmin");
+
+                if (!authResult.Succeeded)
+                    return Forbid(); // 403
+
                 clsUser? user = BuisnessLogic.clsUser.FindById(userID);
                 if (user == null)
                     return NotFound($"dose not exists user by id {userID}");
@@ -111,13 +121,14 @@ namespace HRMSystem.Controllers
         }
 
         // GET: api/User/Find by emp id
-        [Authorize(Roles = "Employee")]
+        [Authorize(Roles = "Employee,Super Admin")]
         [HttpGet("ByEmpID/{empId}", Name = "FindByEmpID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<FullUserDTO> FindByEmpID(int empId)
+        public async Task<ActionResult<FullUserDTO>> FindByEmpID(int empId,
+            [FromServices] IAuthorizationService authorizationService)
         {
             if (empId <= 0 )
             {
@@ -126,6 +137,15 @@ namespace HRMSystem.Controllers
 
             try
             {
+
+                var authResult = await authorizationService.AuthorizeAsync(
+                User,
+                empId,
+                "EmployeeOwnerOrAdmin");
+
+                if (!authResult.Succeeded)
+                    return Forbid(); // 403
+
                 clsUser? user = BuisnessLogic.clsUser.FindByEmpID(empId);
                 if (user == null)
                     return NotFound($"dose not exists user by emp id {empId}");
