@@ -254,7 +254,7 @@ namespace DataAccess.Data
 
                     connection.Open();
 
-                    command.ExecuteNonQuery();
+                    command.ExecuteScalar();
 
                     return Convert.ToInt32(outputID.Value);
                 }

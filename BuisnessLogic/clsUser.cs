@@ -1,12 +1,13 @@
-﻿using System;
+﻿using BuisnessLogic.Utilities;
+using DataAccess.Data;
+using DataAccess.DTOs.Auth.Token;
+using DataAccess.DTOs.Commons;
+using DataAccess.DTOs.User;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using BuisnessLogic.Utilities;
-using DataAccess.Data;
-using DataAccess.DTOs.Commons;
-using DataAccess.DTOs.User;
 
 namespace BuisnessLogic
 {
@@ -99,10 +100,8 @@ namespace BuisnessLogic
         public bool EmployeeIsActive { get; set; }
         public DateTime CreatedAt { get; set; }
 
-        // token Authentication
-        public string? RefreshTokenHash { get; set; }
-        public DateTime? RefreshTokenExpiresAt { get; set; }
-        public DateTime? RefreshTokenRevokedAt { get; set; }
+        public RefreshToken? RefreshToken { get; set; }
+
         public clsUser(
             FullUserDTO FUDTO,
             enMode cMode = enMode.AddNew,
@@ -248,6 +247,19 @@ namespace BuisnessLogic
             return false;
         }
 
+        //public bool SaveRefreshToken()
+        //{
+        //    int InsertedID = RefreshTokenData.AddRefreshToken(new RefreshToken
+        //    {
+        //        UserID = UserID,
+        //        RefreshTokenHash = this.RefreshTokenHash,
+        //        ExpiresAt = this.RefreshTokenExpiresAt,
+               
+        //    });
+
+        //    return (InsertedID > 0);
+        //}
+
         public static bool SetUserActiveStatus(int userID, bool isActive)
         {
             return UserData.SetUserActiveStatus(userID, isActive);
@@ -258,9 +270,12 @@ namespace BuisnessLogic
             return PasswordHasher.VerifyPassword(password: passwordInput, hashedPassword: this._PasswordHash);
         }
 
+       
         public static string HashPassword(string PasswordInput)
         {
             return PasswordHasher.HashPassword(password: PasswordInput);
         }
+
+      
     }
 }

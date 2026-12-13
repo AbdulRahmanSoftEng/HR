@@ -1,5 +1,7 @@
 ﻿using BuisnessLogic;
+using BuisnessLogic.Utilities;
 using DataAccess.DTOs.Auth;
+using DataAccess.DTOs.Auth.Token;
 using DataAccess.DTOs.User;
 using HRSystemApi.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -17,6 +19,8 @@ namespace HRMSystem.Controllers.Auth
     [ApiController]
     public class AuthController : ControllerBase
     {
+        private readonly int Day = 7; // expiration of refresh token
+        private readonly int Mins = 60; // expiration of Access token
         private readonly ILogger<AuthController> _logger;
         private readonly IConfiguration _configuration;
 
@@ -88,7 +92,7 @@ namespace HRMSystem.Controllers.Auth
                     issuer: "HRSystemApi",
                     audience: "HRSystemApiUsers",
                     claims: claims,
-                    expires: DateTime.UtcNow.AddMinutes(15),
+                    expires: DateTime.UtcNow.AddMinutes(Mins),
                     signingCredentials: creds
                 );
 
@@ -97,12 +101,24 @@ namespace HRMSystem.Controllers.Auth
                 var refreshToken = GenerateRefreshToken();
 
                 // replace the refresh token in the database for the user before real-deploying the application
-                user.RefreshTokenHash = BCrypt.Net.BCrypt.HashPassword(refreshToken);
-                user.RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(7);
-                user.RefreshTokenRevokedAt = null;
+                user.RefreshToken = new RefreshToken(
+                    new RefreshTokenDTO
+                    {
+                        UserID = user.UserID,
+                        RefreshTokenHash = RefreshTokenHasher.HashToken(refreshToken),
+                        ExpiresAt = DateTime.UtcNow.AddDays(Day)
+                    }
+                );
 
-                // Save the updated user with the new refresh token in the database
-                // ...
+                if(!user.RefreshToken.Save())
+                {
+                    // Save the updated user with the new refresh token in the database
+                    return StatusCode(
+                       StatusCodes.Status500InternalServerError,
+                       "An unexpected error occurred."
+                   );
+                }
+               
 
                 // return the access token and refresh token in the response
                 return Ok(new DataAccess.DTOs.Auth.TokenResponse
@@ -122,6 +138,127 @@ namespace HRMSystem.Controllers.Auth
         }
 
 
+        // GET: api/User/Login
+        [HttpPost("refresh")]
+        [EnableRateLimiting("AuthLimiter")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult Refresh([FromBody] RefreshRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Username)
+                || string.IsNullOrWhiteSpace(request.RefreshToken))
+            {
+                return BadRequest("Data is invalid");
+            }
+
+            try
+            {
+                // Attempt to retrieve the user from the database based on the provided username
+                RefreshToken? refreshToken = BuisnessLogic.RefreshToken.GetRefreshTokenByUsername(request.Username);
+
+                // If the user is not found or the password does not match, return Unauthorized
+                if (refreshToken == null)
+                {
+                    return Unauthorized("Invalid refresh request");
+                }
+
+                if(refreshToken.RevokedAt != null)
+                {
+                    return Unauthorized("Refresh token is revoked");
+                }
+
+                //_logger.LogInformation("Refresh token {RefreshTokenHash}", user.RefreshTokenHash);
+                //_logger.LogInformation("Date token {RefreshTokenExpiresAt}", user.RefreshTokenExpiresAt);
+                if(refreshToken.ExpiresAt == null || refreshToken.ExpiresAt <= DateTime.UtcNow)
+                {
+                    return Unauthorized("Refresh token expired");
+                }
+
+                // Verify the provided password against the stored password hash
+                if (!refreshToken.VerifyRefreshToken(request.RefreshToken))
+                {
+                    return Unauthorized("Invalid Credentials");
+                }
+
+                clsUser? user = BuisnessLogic.clsUser.LoginUser(request.Username);
+
+                // If the user is found and the password matches, create claims for the user
+                var claims = new[]
+                {
+                    new Claim(ClaimTypes.NameIdentifier, user.UserID.ToString()),
+                    new Claim(CustomClaimTypes.EmployeeId, user.EmployeeID.ToString()),
+                    new Claim(ClaimTypes.Email, user.Username),
+                    new Claim(ClaimTypes.Role, user.RoleName)
+                };
+
+                // Generate the JWT token using the claims and configuration settings
+                var secretKey = _configuration["JwtSettings:SecretKey"];
+
+                // Check if the secret key is null or empty and throw an exception if it is
+                if (string.IsNullOrEmpty(secretKey))
+                {
+                    throw new InvalidOperationException(
+                        "JwtSettings:SecretKey is not configured. ");
+                }
+
+                // Create a symmetric security key using the secret key
+                var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(secretKey));
+
+                // Create signing credentials using the security key and HMAC SHA256 algorithm
+                var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+                // Create the JWT token with the specified issuer, audience, claims, expiration, and signing credentials
+                var token = new JwtSecurityToken(
+                    issuer: "HRSystemApi",
+                    audience: "HRSystemApiUsers",
+                    claims: claims,
+                    expires: DateTime.UtcNow.AddMinutes(Mins),
+                    signingCredentials: creds
+                );
+
+                // Generate the access token and refresh token
+                var _accessToken = new JwtSecurityTokenHandler().WriteToken(token);
+                var _refreshToken = GenerateRefreshToken();
+
+                // replace the refresh token in the database for the user before real-deploying the application
+                user.RefreshToken = new RefreshToken(
+                     new RefreshTokenDTO
+                     {
+                         UserID = user.UserID,
+                         RefreshTokenHash = RefreshTokenHasher.HashToken(_refreshToken),
+                         ExpiresAt = DateTime.UtcNow.AddDays(Day),
+                         CreatedAt = DateTime.UtcNow
+                     }
+                 );
+
+                if (!user.RefreshToken.Save())
+                {
+                    // Save the updated user with the new refresh token in the database
+                    return StatusCode(
+                       StatusCodes.Status500InternalServerError,
+                       "An unexpected error occurred."
+                   );
+                }
+
+                // return the access token and refresh token in the response
+                return Ok(new DataAccess.DTOs.Auth.TokenResponse
+                {
+                    AccessToken = _accessToken,
+                    RefreshToken = _refreshToken
+                });
+
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred." + ex.Message
+                    );
+            }
+        }
 
         // This endpoint handles Refresh token generation every rotation.
         private static string GenerateRefreshToken()
