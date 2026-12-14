@@ -84,5 +84,40 @@ namespace DataAccess.Data
 
             return null;
         }
+
+        public static bool RefreshTokenRevoke(int userID, string ip)
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(DbSettings.connection))
+            {
+                using (SqlCommand command =
+                       new SqlCommand("SP_RefreshTokenRevoke", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    command.Parameters.Add("@UserID", SqlDbType.Int)
+                        .Value = userID;
+
+                    command.Parameters.Add("@RevokedByIp", SqlDbType.VarChar, 50)
+                        .Value = ip;
+
+                    SqlParameter AffectedRows = new SqlParameter(
+                         "@AffectedRows", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+
+                    command.Parameters.Add(AffectedRows);
+
+                    connection.Open();
+
+                    command.ExecuteScalar();
+
+                    return Convert.ToInt32(AffectedRows.Value) > 0 ? true : false;
+                }
+            }
+
+            return false;
+        }
     }
 }

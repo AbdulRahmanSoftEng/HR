@@ -20,7 +20,7 @@ namespace HRMSystem.Controllers.Auth
     public class AuthController : ControllerBase
     {
         private readonly int Day = 7; // expiration of refresh token
-        private readonly int Mins = 60; // expiration of Access token
+        private readonly int Mins = 50; // expiration of Access token
         private readonly ILogger<AuthController> _logger;
         private readonly IConfiguration _configuration;
 
@@ -92,7 +92,7 @@ namespace HRMSystem.Controllers.Auth
                     issuer: "HRSystemApi",
                     audience: "HRSystemApiUsers",
                     claims: claims,
-                    expires: DateTime.UtcNow.AddMinutes(Mins),
+                    expires: DateTime.UtcNow.AddSeconds(Mins),
                     signingCredentials: creds
                 );
 
@@ -215,7 +215,7 @@ namespace HRMSystem.Controllers.Auth
                     issuer: "HRSystemApi",
                     audience: "HRSystemApiUsers",
                     claims: claims,
-                    expires: DateTime.UtcNow.AddMinutes(Mins),
+                    expires: DateTime.UtcNow.AddSeconds(Mins),
                     signingCredentials: creds
                 );
 
@@ -253,6 +253,58 @@ namespace HRMSystem.Controllers.Auth
             }
             catch (Exception ex)
             {
+                return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred." + ex.Message
+                    );
+            }
+        }
+
+        [HttpPost("logout")]
+        [EnableRateLimiting("AuthLimiter")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult Logout([FromBody] LogoutRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Username)
+               || string.IsNullOrWhiteSpace(request.RefreshToken))
+            {
+                return BadRequest("Data is invalid");
+            }
+
+            try
+            {
+                // Attempt to retrieve the user from the database based on the provided username
+                RefreshToken? refreshToken = BuisnessLogic.RefreshToken.GetRefreshTokenByUsername(request.Username);
+
+                if(refreshToken == null)
+                {
+                    return Ok();
+                }
+
+                if (!refreshToken.VerifyRefreshToken(request.RefreshToken))
+                {
+                    return Ok();
+                }
+
+                if(refreshToken.RefreshTokenRevoke(ip: HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown IP"))
+                {
+                    return Ok("Logged out successfully");
+                }
+                else
+                {
+                    return StatusCode(
+                        StatusCodes.Status500InternalServerError,
+                        "An unexpected error occurred."
+                    );
+                }
+
+            }
+            catch(Exception ex)
+            {
+                
                 return StatusCode(
                         StatusCodes.Status500InternalServerError,
                         "An unexpected error occurred." + ex.Message

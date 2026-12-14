@@ -70,6 +70,10 @@ namespace BuisnessLogic
             return null;
         }
 
+        public bool RefreshTokenRevoke(string ip)
+        {
+            return RefreshTokenData.RefreshTokenRevoke(this.UserID, ip);
+        }
         public bool Save()
         {
             switch (Mode)
